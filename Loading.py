@@ -74,7 +74,44 @@ VendingMachineAlt = pygame.transform.scale(VendingMachine, (1250,750))
 
 Ittisak = pygame.image.load('Images/Backgrounds/IttisakCloseUp.png')
 IttisakAlt = pygame.transform.scale(Ittisak, (1250,750))
-                                    
+
+def CroppingImages(image): #gets rid of invisible pixels in image and scales it to the background -H.W.
+    visible_bounds = image.get_bounding_rect() # Finds only visible pixels of image -H.W.
+    return pygame.transform.scale(image.subsurface(visible_bounds), (1250,750)) # Returns a the visible parts of the image resized
+
+Kamkar101 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_0.png')
+Kamkar101Alt = CroppingImages(Kamkar101)
+Kamkar_1 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_1.png')
+Kamkar_2 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_2.png')
+Kamkar_3 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_3.png')
+Kamkar_4 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_4.png')
+
+Kamkar_Right = [Kamkar_1, Kamkar_2, Kamkar_3, Kamkar_4]
+Kamrkar_RightAlt = [] 
+for image in Kamkar_Right:
+    scaled_image = CroppingImages(image)
+    Kamrkar_RightAlt.append(scaled_image)  
+
+Kamkar_Wrong_0 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_0_Wrong.png')
+Kamkar_Wrong_1 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_Wrong_1.png')
+Kamkar_Wrong_2 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_Wrong_2.png')
+Kamkar_Wrong_3 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_Wrong_3.png')
+
+Kamkar_Wrong = [Kamkar_Wrong_0, Kamkar_Wrong_1, Kamkar_Wrong_2, Kamkar_Wrong_3]
+Kamkar_WrongAlt = []
+for image in Kamkar_Wrong:
+    scaled_image = CroppingImages(image)
+    Kamkar_WrongAlt.append(scaled_image)
+
+Kamkar_No_Key = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_No_Key.png')
+Kamkar_No_KeyAlt = CroppingImages(Kamkar_No_Key)
+
+KamkarMain = [Kamkar101,Kamkar_No_Key]
+KamkarMainAlt = [Kamkar101Alt, Kamkar_No_KeyAlt]
+
+OriginalKamkarBGroundList = {'Kamkar101': KamkarMain, 'KamkarRight':Kamkar_Right, 'KamkarWrong': Kamkar_Wrong}
+KamkarBGroundList = {'Kamkar101': KamkarMainAlt, 'KamkarRight': Kamrkar_RightAlt, 'KamkarWrong': Kamkar_WrongAlt}
+
 OriginalBackgroundList = {'InstructionsPage': InstructionsPage, 'VitelliClass': VitelliClass, 'Outside103105': Outside103105, 'TiredKidClass': TiredKidClass, '103Hallway': Hallway103, '105Hallway': Hallway105, 'CentreRoom': CentreRoom, 'CentreRoomPendar': CentreRoomPendar, 'Centre1012': Centre1012, 'Centre1315': Centre1315, 'Outside110112': Outside110112, 'Classroom110Ittisak': Classroom110_Ittisak, 'Classroom110': Classroom110, 'Classroom112': Classroom112, 'Hallway110': Hallway110, 'Hallway112': Hallway112, 'Hallway112BlockedAcid': Hallway112_BlockedAcid, 'Hallway112Acid': Hallway112_Acid, 'Elevator': Elevator, 'SketchyGuy': SketchyGuy, 'TiredKidSad': TiredKidSad, 'TiredKidHappy': TiredKidHappy, 'VendingMachine': VendingMachine, 'Ittisak': Ittisak}
 BackgroundList = {'InstructionsPage': InstructionsPageAlt, 'VitelliClass': VitelliClassAlt, 'Outside103105': Outside103105Alt, 'TiredKidClass': TiredKidClassAlt, '103Hallway': Hallway103Alt, '105Hallway': Hallway105Alt, 'CentreRoom': CentreRoomAlt, 'CentreRoomPendar': CentreRoomPendarAlt, 'Centre1012': Centre1012Alt, 'Centre1315': Centre1315Alt, 'Outside110112': Outside110112Alt, 'Classroom110Ittisak': Classroom110_IttisakAlt, 'Classroom110': Classroom110Alt, 'Classroom112': Classroom112Alt, 'Hallway110': Hallway110Alt, 'Hallway112': Hallway112Alt, 'Hallway112BlockedAcid': Hallway112_BlockedAcidAlt, 'Hallway112Acid': Hallway112_AcidAlt, 'Elevator': ElevatorAlt, 'SketchyGuy': SketchyGuyAlt, 'TiredKidSad': TiredKidSadAlt, 'TiredKidHappy': TiredKidHappyAlt, 'VendingMachine': VendingMachineAlt, 'Ittisak': IttisakAlt}
 
@@ -111,13 +148,15 @@ Hallway110Map = pygame.image.load('Images/maps/110hallwaymap.png')              
 
 Hallway112Map = pygame.image.load('Images/maps/112hallwaymap.png')                     #11
 
-MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap}
+Room101Map = pygame.image.load('Images/maps/101Map.png')
+
+MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap,'Room101': Room101Map}
 
 MapList = {}
 for screen in MapListOriginal:
     MapList[screen] = pygame.transform.scale(MapListOriginal[screen], (MapLength, MapWidth))
 
-MapNames= ['Outside 103 and 105', 'Classroom 105', 'Hallway 103', 'Hallway 105', 'Centre', 'Centre, 103 and 105', 'Centre, 110 and 112', 'Classroom 110', 'Classrooom 112', 'Outside 110 and 112', 'Hallway 110', 'Hallway 112', 'Elevator']
+MapNames= ['Outside 103 and 105', 'Classroom 105', 'Hallway 103', 'Hallway 105', 'Centre', 'Centre, 103 and 105', 'Centre, 110 and 112', 'Classroom 110', 'Classrooom 112', 'Outside 110 and 112', 'Hallway 110', 'Hallway 112', 'Elevator','Room 101']
 
 
 
