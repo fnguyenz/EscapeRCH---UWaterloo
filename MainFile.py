@@ -172,6 +172,7 @@ while True:
                     if DialogueButtonsAlt[1].collidepoint((MouseX, MouseY)) and D == 0 and Monster == True:
                         D = 1
                         current_screen = 'TiredKidHappy'
+                        Pendar = False
                     elif DialogueButtonsAlt[1].collidepoint((MouseX, MouseY)) and D == 0 and Monster == False:
                         D = 3
                     elif DialogueButtonsAlt[2].collidepoint((MouseX, MouseY)) and D == 0:

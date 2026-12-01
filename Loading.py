@@ -24,7 +24,7 @@ Hallway105Alt = pygame.transform.scale(Hallway105, (1250,750))           #6
 CentreRoom = pygame.image.load('Images/Backgrounds/CenterRoom.jpg')
 CentreRoomAlt = pygame.transform.scale(CentreRoom, (1250,750))          #7
 
-CentreRoomPendar = pygame.image.load('Images/CentreRoom-Pendar.png')
+CentreRoomPendar = pygame.image.load('Images/Backgrounds/CentreRoom-Pendar.png')
 CentreRoomPendarAlt = pygame.transform.scale(CentreRoomPendar, (1250,750))  
 
 Centre1012 = pygame.image.load('Images/Backgrounds/Centre1012.jpg')

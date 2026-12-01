@@ -14,7 +14,7 @@ TiredKidDia6 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia6.png')
 TiredKidDia7 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia7.png')
 TiredKidDia8 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia8.png')
 #Pendar Dialogue!
-PendarDia1 = pygame.image.load('Images/Dialogue/BlockingPeeps/PendarDialogue1.png')
+PendarDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/PendarDialogue1.png')
 
 TiredKidDialogue1 = [TiredKidDia1, TiredKidDia15, TiredKidDiaQ1, TiredKidDia3, TiredKidDia4, TiredKidDia45, TiredKidDia5, PendarDia1]
 TiredKidDialogueAlt1 = []
