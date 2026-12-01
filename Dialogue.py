@@ -28,4 +28,57 @@ for image in TiredKidDialogue2:
     scaled_image = pygame.transform.scale(image, (600, 300))
     TiredKidDialogueAlt2.append(scaled_image)
 
-#SketchyKid
+#SketchyKid -H.W.
+SketchyKid1 = pygame.image.load('Images/Dialogue/SketchyKid/9.png')
+SketchyKid2 = pygame.image.load('Images/Dialogue/SketchyKid/10.png')
+SketchyKid3 = pygame.image.load('Images/Dialogue/SketchyKid/11.png')
+SketchyKid4 = pygame.image.load('Images/Dialogue/SketchyKid/12.png')
+SketchyKid5 = pygame.image.load('Images/Dialogue/SketchyKid/13.png')
+
+
+#forming list of dialogue Images -H.W.
+SketchyKidDialogue = [SketchyKid1, SketchyKid2, SketchyKid3, SketchyKid4, SketchyKid5]
+SketchyKidDialogueAlt = []
+#Creating Alt dialogue, containing resized images -H.W.
+for image in SketchyKidDialogue:
+    scaled_image = pygame.transform.scale(image, (600, 300))
+    SketchyKidDialogueAlt.append(scaled_image)
+
+#Vending Machine Dialogue -H.W.
+VendingMachine1 = pygame.image.load('Images/Dialogue/VendingMachine/VendingMachine_Money.png')
+VendingMachine2 = pygame.image.load('Images/Dialogue/VendingMachine/VendingMachine_No_Money.png')
+
+#Forming List -H.W.
+VendingMachineDialogue = [VendingMachine1, VendingMachine2]
+VendingMachineDialogueAlt = []
+#Creating Alt dialogue, containing resized images -H.W.
+for image in VendingMachineDialogue:
+    scaled_image = pygame.transform.scale(image, (600, 300))
+    VendingMachineDialogueAlt.append(scaled_image)
+
+#Kamkar
+Kamkar1 = pygame.image.load('Images/Dialogue/Kamkar/2.png')
+Kamkar2 = pygame.image.load('Images/Dialogue/Kamkar/3.png')
+#loading Kamkar Dialogue and questions, resizing them -H.W.
+
+#Kamkar Questions
+KamkarQ1 = pygame.image.load('Images/Dialogue/Kamkar/4.png')
+KamkarQ2 = pygame.image.load('Images/Dialogue/Kamkar/5.png')
+KamkarQ3 = pygame.image.load('Images/Dialogue/Kamkar/6.png')
+KamkarQ4 = pygame.image.load('Images/Dialogue/Kamkar/7.png')
+
+KamkarQuestions = [KamkarQ1, KamkarQ2, KamkarQ3, KamkarQ4]
+KamkarQuestionsAlt = []
+for image in KamkarQuestions:
+    scaled_image = pygame.transform.scale(image, (600, 300))
+    KamkarQuestionsAlt.append(scaled_image)
+
+Kamkar3 = pygame.image.load('Images/Dialogue/Kamkar/8.png')
+
+KamkarDialogue = [Kamkar1, Kamkar2, Kamkar3]
+KamkarDialogueAlt = []
+for image in KamkarDialogue:
+    scaled_image = pygame.transform.scale(image, (600, 300))
+    KamkarDialogueAlt.append(scaled_image)
+
+KamkarAllDialogue = {"dia":KamkarDialogueAlt,"ques": KamkarQuestionsAlt} #Combinging lists into one list to swap between questions or dialogue -H.W.
