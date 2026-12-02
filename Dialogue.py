@@ -1,7 +1,7 @@
+# import any modules required
 import pygame
 
 #TiredKidDialogue
-
 TiredKidDia1 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia1.png')
 TiredKidDia15 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia1.5.png')
 TiredKidDiaQ1 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDiaQ1.png')
@@ -13,9 +13,12 @@ TiredKidDiaQ2 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDiaQ2.png')
 TiredKidDia6 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia6.png')
 TiredKidDia7 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia7.png')
 TiredKidDia8 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia8.png')
+
 #Pendar Dialogue!
 PendarDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/PendarDialogue1.png')
 
+# create a list with each dialogue option inside. - F.N
+# in this list, create a for loop to scale each object inside the list. - F.N
 TiredKidDialogue1 = [TiredKidDia1, TiredKidDia15, TiredKidDiaQ1, TiredKidDia3, TiredKidDia4, TiredKidDia45, TiredKidDia5, PendarDia1]
 TiredKidDialogueAlt1 = []
 for image in TiredKidDialogue1:
@@ -82,3 +85,40 @@ for image in KamkarDialogue:
     KamkarDialogueAlt.append(scaled_image)
 
 KamkarAllDialogue = {"dia":KamkarDialogueAlt,"ques": KamkarQuestionsAlt} #Combinging lists into one list to swap between questions or dialogue -H.W.
+
+
+# Ittisak dialogue
+# coded by fae!!! 
+
+# actual dialogue boxes for ittisaks first interaction - F.N
+ittisakdia1 = pygame.image.load('Images/Ittisak/IttisakDialogue1.png')
+ittisakdiaA1 = pygame.image.load('Images/Ittisak/IttisakDialogue1.1.png')
+ittisakdiaA2 = pygame.image.load('Images/Ittisak/IttisakDialogue1.2.png')
+ittisakdia2 = pygame.image.load('Images/Ittisak/IttisakDialogue2.png')
+ittisakdia3 = pygame.image.load('Images/Ittisak/IttisakDialogue3.png')
+ittisakdia4 = pygame.image.load('Images/Ittisak/IttisakDialogue4.png')
+ittisakdone = pygame.image.load('Images/Ittisak/IttisakDialogueDone.png')
+
+# the minigame/ questions needed to solve for ittisaks help - F.N
+ittisakq1 = pygame.image.load('Images/Ittisak/IttisakMinigame1.png')
+ittisakq2 = pygame.image.load('Images/Ittisak/IttisakMinigame2.png')
+ittisakq3 = pygame.image.load('Images/Ittisak/IttisakMinigame3.png')
+
+
+# for each image, resize them to match the screen when dialogue appears - F.N
+IttisakDialogue = [ittisakdia1, ittisakdiaA1, ittisakdiaA2, ittisakdia2, ittisakdia3, ittisakdia4, ittisakdone]
+ScaledIttisakD = []
+
+# create a list with each dialogue option inside
+# in this list, create a for loop to scale each object inside the list.
+for image in IttisakDialogue:
+    scaled = pygame.transform.scale(image, (600, 300))
+    ScaledIttisakD.append(scaled)
+
+# scale the dialogue for the minigame dialogue as well!
+IMinigameD = [ittisakq1, ittisakq2, ittisakq3]
+ScaledIMinigame = []
+
+for image in IMinigameD:
+    scaled = pygame.transform.scale(image, (600, 300))
+    ScaledIMinigame.append(scaled)
