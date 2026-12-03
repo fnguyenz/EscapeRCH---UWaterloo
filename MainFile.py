@@ -1,38 +1,44 @@
+# import any necessary modules required to run the game.
 import pygame, sys
 from pygame.locals import *
 from Loading import *
 from Dialogue import *
 
+# make sure pygame is initialized, otherwise the game will not function.
 pygame.init()
 clock = pygame.time.Clock()
 
 #Creating the Window
+#this sets the size and orientation of the window upon first opening.
 WINDOWWIDTH = 1250
 WINDOWHEIGHT = 750
 
 OldWW = 1250
 OldWH = 750
 
+# set up the general game window
 gameSurface = pygame.display.set_mode((WINDOWWIDTH,WINDOWHEIGHT), pygame.RESIZABLE)
-windowSurface = pygame.Surface((1250, 750))
-pygame.display.set_caption('MainFile')
+windowSurface = pygame.Surface((1250, 750)) #the sizing of the window that opens
+pygame.display.set_caption('Escape RCH') # the title of the game window
 
 
-#Primary buttons
+#Primary buttons used for movement along the game
 Green_right = pygame.Rect(1150,250,100,100)
 Green_left = pygame.Rect(0,250,100,100)
 Green_down = pygame.Rect(575,650,100,100)
 Green_up = pygame.Rect(575,0,100,100)
 
-#Extra buttons
+#Extra buttons incase there is more than one place you can enter on one side
 Green_left2 = pygame.Rect(0,500,100,100)
 Green_leftcentre = pygame.Rect(0, 325,100,100)
 Green_right2 = pygame.Rect(1150,500,100,100)
 Green_rightcentre = pygame.Rect(1150, 325,100,100)
 
+# compile all the buttons in a list to ensure it can be scaled
 GreenButtons = [Green_right, Green_left, Green_down, Green_up, Green_left2, Green_leftcentre, Green_right2, Green_right2]
 
 #Interaction Buttons
+# use these to interact with each npc by clicking
 SketchyGuyButton = pygame.Rect(700, 225, 150, 400)
 VendingMachineButton = pygame.Rect(0, 200, 250, 550)
 UseVendingMachineButton = pygame.Rect(318, 100, 600, 600)
@@ -46,6 +52,7 @@ DialogueBox.midtop = (625,450)
 DiaL1 = pygame.Rect(425,550,200,100)
 DiaR1 = pygame.Rect(700,550,200,100)
 
+# create lists to compile all the dialogue buttons together
 DialogueButtons = [DialogueBox, DiaL1, DiaR1]
 DialogueButtonsAlt = [DialogueBox, DiaL1, DiaR1]
 
@@ -68,7 +75,7 @@ RED = (255, 0, 0)
 GREEN = (0, 255, 0)
 BLUE = (0, 0, 255)
 
-#General Fonts (Mainly just for title screen stuff right now)
+# Fonts (Mainly just for title screen stuff right now)
 basicFont = pygame.font.SysFont(None, 48)
 MapFont = pygame.font.SysFont(None, 24)
 TitleFont = pygame.font.SysFont(None, 100)
@@ -94,11 +101,13 @@ Blocked = True
 Acid = True
 Pendar = True
 
+# a loop that continues while the window is open
 while True:
     for event in pygame.event.get():
+        # function for quitting the game
         if event.type == QUIT:
             pygame.quit()
-            sys.exit()
+            sys.exit() 
         if event.type == KEYUP:
             if event.key == K_ESCAPE:
                 pygame.quit()
