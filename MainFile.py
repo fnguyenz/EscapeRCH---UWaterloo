@@ -3,7 +3,7 @@ from pygame.locals import *
 from Loading import *
 from Dialogue import *
 
-pygame.init()
+pygame.init() #Initializes Pygame - HG
 clock = pygame.time.Clock()
 
 #Creating the Window
@@ -13,13 +13,13 @@ WINDOWHEIGHT = 750
 OldWW = 1250
 OldWH = 750
 
-gameSurface = pygame.display.set_mode((WINDOWWIDTH,WINDOWHEIGHT), pygame.RESIZABLE)
-windowSurface = pygame.Surface((1250, 750))
+gameSurface = pygame.display.set_mode((WINDOWWIDTH,WINDOWHEIGHT), pygame.RESIZABLE) #Creates a resizable window. The same one you interact with. -HG
+windowSurface = pygame.Surface((1250, 750)) #Another window, this one is the original size of the window, and is used to blit all the images onto. This is then scaled to this game surface. - HG
 pygame.display.set_caption('MainFile')
 
 
 #Primary buttons
-Green_right = pygame.Rect(1150,250,100,100)
+Green_right = pygame.Rect(1150,250,100,100) #pygame.rect makes a rectangle object, the first two numbers are the x and y coordinates of the top left corner, the second two numbers are the width and height of the rectangle. -HG
 Green_left = pygame.Rect(0,250,100,100)
 Green_down = pygame.Rect(575,650,100,100)
 Green_up = pygame.Rect(575,0,100,100)
@@ -62,26 +62,27 @@ KamkarDialogueC = pygame.Rect(355,645,300,39)
 KeyButton = pygame.Rect(220,420, 100, 100)
 
 #Colours
-BLACK = (0, 0, 0)
+BLACK = (0, 0, 0) #Initializes all the RBG values of each Colour. - HG
 WHITE = (255, 255, 255)
 RED = (255, 0, 0)
 GREEN = (0, 255, 0)
 BLUE = (0, 0, 255)
 
-#General Fonts (Mainly just for title screen stuff right now)
-basicFont = pygame.font.SysFont(None, 48)
+#General Fonts (Mainly just for title screen stuff right now) -HG
+basicFont = pygame.font.SysFont(None, 48) #.font creates a font object. -HG
 MapFont = pygame.font.SysFont(None, 24)
 TitleFont = pygame.font.SysFont(None, 100)
 
-Title_text = TitleFont.render('Escape RCH', True, RED, BLACK)
-Title_rect = Title_text.get_rect(center=(WINDOWWIDTH/2,WINDOWHEIGHT/5))
+Title_text = TitleFont.render('Escape RCH', True, RED, BLACK) #Rendering a certain text using the previouslt initialized font. The firts colour is the text colour and the second colour is the box colour. - HG
+Title_rect = Title_text.get_rect(center=(WINDOWWIDTH/2,WINDOWHEIGHT/5)) #This changes the location of the text box that the text is going to be placed on. - HG
 
-play_text = basicFont.render('Play', True, WHITE, BLACK) #creates text object
+play_text = basicFont.render('Play', True, WHITE, BLACK) #creates text object -HG
 play_textRect = play_text.get_rect(center=(WINDOWWIDTH/2,WINDOWHEIGHT/2))
 
 Instruction_text = basicFont.render('How to Play', True, WHITE, BLACK)
 Instruction_rect = Instruction_text.get_rect(center = (WINDOWWIDTH/2, (WINDOWHEIGHT/(5/3))))
 
+#Several Variables which dictate the screen and the flow of the game. -HG
 current_screen = 'Start_Screen'
 map = None
 Monster = False
@@ -94,22 +95,24 @@ Blocked = True
 Acid = True
 Pendar = True
 
-while True:
-    for event in pygame.event.get():
-        if event.type == QUIT:
+while True: #Activates the game loop. -HG
+    for event in pygame.event.get(): #Detects all events that happen in the game, such as mouse clicks, key presses, etc. - HG
+        if event.type == QUIT: #What to do if they quit the game - HG
             pygame.quit()
             sys.exit()
-        if event.type == KEYUP:
-            if event.key == K_ESCAPE:
+        if event.type == KEYUP: #Detects Key presses -HG
+            if event.key == K_ESCAPE: #If the escape key is pressed, the game will quit. -HG
                 pygame.quit()
                 sys.exit()
             
-        if event.type == MOUSEBUTTONUP:
-            MouseX = event.pos[0] * (1250 / gameSurface.get_width())
+        if event.type == MOUSEBUTTONUP: # Detects Mouse clicks -HG
+            MouseX = event.pos[0] * (1250 / gameSurface.get_width()) #Rescales the mouse position to the original window size. -HG
             MouseY = event.pos[1] * (750 / gameSurface.get_height())
 
+            #All the if statments check what the current screen variable is set too. Depending on what the current screen is, it will check if the mouse click collides with a certain button. -HG
+            #If it does, it will change the current screen variable to a different screen, which will then be blitted onto the window surface. - HG
             if current_screen == 'Start_Screen':
-                if play_textRect.collidepoint((MouseX, MouseY)):
+                if play_textRect.collidepoint((MouseX, MouseY)): #.collidepoint checks if the mouse click collides with the rectangle of the button. -HG
                     current_screen = 'VitelliClass'
                     
                 elif Instruction_rect.collidepoint((MouseX, MouseY)):
@@ -126,7 +129,7 @@ while True:
             
             elif current_screen == 'Outside103105':
                 if Green_up.collidepoint((MouseX, MouseY)):
-                    if Pendar == True:
+                    if Pendar == True: #Checks if the player has interacted with TiredKid. IF theyve completed his quest this will be false. -HG
                         current_screen = 'CentreRoomPendar'
                     else:
                         current_screen = 'CentreRoom'
@@ -150,7 +153,7 @@ while True:
                     map = 0
                 elif TiredKidButton.collidepoint((MouseX, MouseY)):
                     current_screen = 'TiredKidSad'
-                    D = 0
+                    D = 0 # Represents Index of dialogue for Tired Kid that is blitted onto the screen -HG
 
             elif current_screen == 'TiredKidSad':
                 if TiredKid == False:
@@ -165,7 +168,7 @@ while True:
                         D +=1
 
                     elif (not DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)) and event.button == 1) or (DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)) and D == 6):
-                        if D == 6:
+                        if D == 6: #this detects if they click outside of the dialogue box. If they do it end the dialogue. - HG
                             TiredKid = True
                         current_screen = 'TiredKidClass'
                 else:
@@ -202,14 +205,14 @@ while True:
         
             elif current_screen == 'VendingMachine':
                 if UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False and D_Vending == 'No_D':
-                    D_Vending = 1 #tells player they need money -H.W.
+                    D_Vending = 1 
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False  and D_Vending == 1:
-                    D_Vending = "No_D" # Returns player to vending machine -H.W.
+                    D_Vending = "No_D" 
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 'No_D':
-                    D_Vending = 0 #tells player got the monster -H.W.
+                    D_Vending = 0 
                     Monster = True
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 0:
-                    D_Vending = "No_D" # Returns player to vending machine -H.W.
+                    D_Vending = "No_D" 
                 
                 elif Green_leftcentre.collidepoint((MouseX, MouseY)):
                     current_screen = '103Hallway'
@@ -222,17 +225,17 @@ while True:
 
             elif current_screen == 'SketchyGuy':
                 if SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 0: #The Main dialogue button collides with the mouse and it is the first dialogue of Sketchy Guy -H.W.
-                    D_Sketchy = 1 # The Index is changed so the second dialogue option is blitted -H.W.
-                elif SketchyDialogueButtons[1].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: #Option A is clicked, at the second dialogue image -H.W.
-                    D_Sketchy = 2 #Moves to the next dialogue -H.W.
-                elif SketchyDialogueButtons[2].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: #Option B is clicked, at the second dialogue image -H.W.
-                    D_Sketchy = 3 #Moves to the next dialogue -H.W.
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 2: #continues with option A dialogue -H.W.
-                    D_Sketchy = 4 #Moves to the next dialogue -H.W.
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 3: #Continues with option B dialogue -H.W.
-                    D_Sketchy = 1 #Returns to question -H.W.
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 4: #Continues with Dialogue, Player takes money -H.W.
-                    current_screen = '103Hallway' #Returns to the hallway -H.W.
+                    D_Sketchy = 1 
+                elif SketchyDialogueButtons[1].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
+                    D_Sketchy = 2 
+                elif SketchyDialogueButtons[2].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
+                    D_Sketchy = 3 
+                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 2: 
+                    D_Sketchy = 4 
+                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 3: 
+                    D_Sketchy = 1 
+                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 4: 
+                    current_screen = '103Hallway' 
                     Money = True #Player has money now -H.W.
                 
                 elif event.type == MOUSEBUTTONUP and event.button == 1:
@@ -280,7 +283,7 @@ while True:
                     map = 10
                     
                 elif Green_rightcentre.collidepoint((MouseX, MouseY)): 
-                    if Blocked == True and Acid == True:
+                    if Blocked == True and Acid == True: #Checking if the hallway is blocked and if there is acid in the hallway. -HG, FN, GP
                         current_screen = 'Hallway112BlockedAcid'
                     elif Acid == True:
                         current_screen = 'Hallway112Acid'
@@ -362,69 +365,69 @@ while True:
 
             elif current_screen == 'Room101': #Screen is in room 101 - H.W.
                 if KamkarMode == 'dia' and KamkarDia == 0 and DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)): #Changes Kamkars dialogue when clicked -H.W.
-                    KamkarDia = 1 #changes to the second kamkar dialogue -H.W.
+                    KamkarDia = 1 
                 elif KamkarMode == 'dia' and KamkarDia == 1 and DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)): #changes from dialogue to questions -H.W.
                     KamkarMode = 'ques'
                     KamkarDia = 0
 
                 if Correct <=4 and KamkarMode == 'ques': #Checks player is in quiz mode -H.W.
-                    if KamkarDia == 0: #Player at first question -H.W.
+                    if KamkarDia == 0: 
                         if KamkarDialogueA.collidepoint((MouseX, MouseY)): #Player selects option A -H.W.
                             KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
                             KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 1 #Moves to the next question -H.W.
+                            KamkarDia = 1 #
                         elif KamkarDialogueB.collidepoint((MouseX, MouseY)): #Player selects option B -H.W.
-                            KamkarIndex = "KamkarRight" #Changes background to right answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 1 #Moves to the next question -H.W.
-                            Correct += 1 #Increases correct answers -H.W.
-                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): #Player selects option C -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 1 #Moves to the next question -H.W.
+                            KamkarIndex = "KamkarRight" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 1
+                            Correct += 1 
+                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 1 
 
                     elif KamkarDia == 1: #Player at second question -H.W.
-                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): #Player selects option A -H.W.
-                            KamkarIndex = "KamkarRight" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 2 #Moves to the next question -H.W.
+                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarRight" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 2 
                             Correct += 1
                         elif KamkarDialogueB.collidepoint((MouseX, MouseY)): #Player selects option B -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to right answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 2 #Moves to the next question -H.W.
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 2 
                         elif KamkarDialogueC.collidepoint((MouseX, MouseY)): #Player selects option C -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 2 #Moves to the next question -H.W.    
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 2 
 
                     elif KamkarDia == 2: #Player at third question -H.W.
-                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): #Player selects option A -H.W.
-                            KamkarIndex = "KamkarRight" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 3 #Moves to the next question -H.W.
+                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarRight" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 3 
                             Correct += 1
-                        elif KamkarDialogueB.collidepoint((MouseX, MouseY)): #Player selects option B -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to right answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 3 #Moves to the next question -H.W.
-                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): #Player selects option C -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 3 #Moves to the next question -H.W. 
-                    elif KamkarDia == 3: #Player at fourth question -H.W.
-                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): #Player selects option A -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 0 #Moves to the next question -H.W.    
-                        elif KamkarDialogueB.collidepoint((MouseX, MouseY)): #Player selects option B -H.W.
-                            KamkarIndex = "KamkarWrong" #Changes background to right answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 0 #Moves to the next question -H.W.
-                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): #Player selects option C -H.W.
-                            KamkarIndex = "KamkarRight" #Changes background to wrong answer -H.W.
-                            KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 0 #Moves to the next question -H.W.    
+                        elif KamkarDialogueB.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 3 
+                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 3 
+                    elif KamkarDia == 3: 
+                        if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 0 
+                        elif KamkarDialogueB.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarWrong" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 0 
+                        elif KamkarDialogueC.collidepoint((MouseX, MouseY)): 
+                            KamkarIndex = "KamkarRight" 
+                            KamkarBGIndex = Correct 
+                            KamkarDia = 0 
                             Correct += 1         
                     if Correct == 4:
                         KamkarMode = "dia"
@@ -441,7 +444,8 @@ while True:
                     current_screen = 'Hallway112'
                     map = 11
 
-    
+    #This checks what the current screen variable is set too.
+    #Depending on what the current screen is, it will blit the corresponding background and buttons onto the window surface. - HG
     if current_screen == 'Start_Screen':
         windowSurface.fill(BLACK)
         windowSurface.blit(Title_text, Title_rect)
@@ -556,14 +560,14 @@ while True:
         windowSurface.blit(Arrows[0], Green_rightcentre)
         windowSurface.blit(KamkarAllDialogue[KamkarMode][KamkarDia], DialogueButtonsAlt[0])
     
-    
+    #This is here because there is no map for the start screen, instructions page, or Vitelli's class. -HG
     if current_screen != 'Start_Screen' and current_screen != 'InstructionsPage' and current_screen != 'VitelliClass':
         windowSurface.blit(MapList[current_screen], (0, 0))
         MapText = MapFont.render(MapNames[map], True, WHITE)
         MapTextRect = MapText.get_rect(topleft=(0,(WINDOWHEIGHT/3.75)+10))
         windowSurface.blit(MapText, MapTextRect)
 
-    scaledSurface = pygame.transform.scale(windowSurface, gameSurface.get_size())
+    scaledSurface = pygame.transform.scale(windowSurface, gameSurface.get_size()) #This scales the window surface to the size of the game surface, which is the resizable window. - HG
     gameSurface.blit(scaledSurface, (0, 0))
     pygame.display.update()
     clock.tick(60)
