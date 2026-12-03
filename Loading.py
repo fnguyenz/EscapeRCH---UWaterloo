@@ -42,8 +42,14 @@ Classroom110_IttisakAlt = pygame.transform.scale(Classroom110_Ittisak, (1250,750
 Classroom110 = pygame.image.load('Images/Backgrounds/Classroom110.jpg')
 Classroom110Alt = pygame.transform.scale(Classroom110, (1250,750))
 
-Classroom112 = pygame.image.load('Images/Backgrounds/Classroom112.jpg')
-Classroom112Alt = pygame.transform.scale(Classroom112, (1250,750))
+Classroom112_shocked = pygame.image.load('Images/Backgrounds/Acid-Girls_Shocked.png')
+Classroom112_shockedAlt = pygame.transform.scale(Classroom112_shocked, (1250,750))
+
+Classroom112_confused = pygame.image.load('Images/Backgrounds/Acid-Girls_Confused.png')
+Classroom112_confusedAlt = pygame.transform.scale(Classroom112_confused, (1250,750))
+
+Classroom112_happy = pygame.image.load('Images/Backgrounds/Acid-Girls_Happy.png')
+Classroom112_happyAlt = pygame.transform.scale(Classroom112_happy, (1250,750))
 
 Hallway110 = pygame.image.load('Images/Backgrounds/110Hallway.jpg')
 Hallway110Alt = pygame.transform.scale(Hallway110, (1250,750))
@@ -112,7 +118,7 @@ KamkarMainAlt = [Kamkar101Alt, Kamkar_No_KeyAlt]
 OriginalKamkarBGroundList = {'Kamkar101': KamkarMain, 'KamkarRight':Kamkar_Right, 'KamkarWrong': Kamkar_Wrong}
 KamkarBGroundList = {'Kamkar101': KamkarMainAlt, 'KamkarRight': Kamrkar_RightAlt, 'KamkarWrong': Kamkar_WrongAlt}
 
-OriginalBackgroundList = {'InstructionsPage': InstructionsPage, 'VitelliClass': VitelliClass, 'Outside103105': Outside103105, 'TiredKidClass': TiredKidClass, '103Hallway': Hallway103, '105Hallway': Hallway105, 'CentreRoom': CentreRoom, 'CentreRoomPendar': CentreRoomPendar, 'Centre1012': Centre1012, 'Centre1315': Centre1315, 'Outside110112': Outside110112, 'Classroom110Ittisak': Classroom110_Ittisak, 'Classroom110': Classroom110, 'Classroom112': Classroom112, 'Hallway110': Hallway110, 'Hallway112': Hallway112, 'Hallway112BlockedAcid': Hallway112_BlockedAcid, 'Hallway112Acid': Hallway112_Acid, 'Elevator': Elevator, 'SketchyGuy': SketchyGuy, 'TiredKidSad': TiredKidSad, 'TiredKidHappy': TiredKidHappy, 'VendingMachine': VendingMachine, 'Ittisak': Ittisak}
+OriginalBackgroundList = {'InstructionsPage': InstructionsPage, 'VitelliClass': VitelliClass, 'Outside103105': Outside103105, 'TiredKidClass': TiredKidClass, '103Hallway': Hallway103, '105Hallway': Hallway105, 'CentreRoom': CentreRoom, 'CentreRoomPendar': CentreRoomPendar, 'Centre1012': Centre1012, 'Centre1315': Centre1315, 'Outside110112': Outside110112, 'Classroom110Ittisak': Classroom110_Ittisak, 'Classroom110': Classroom110, 'Classroom112_shocked': Classroom112_shocked, 'Classroom112_confused': Classroom112_confused, 'Classroom112_happy': Classroom112_happy, 'Hallway110': Hallway110, 'Hallway112': Hallway112, 'Hallway112BlockedAcid': Hallway112_BlockedAcid, 'Hallway112Acid': Hallway112_Acid, 'Elevator': Elevator, 'SketchyGuy': SketchyGuy, 'TiredKidSad': TiredKidSad, 'TiredKidHappy': TiredKidHappy, 'VendingMachine': VendingMachine, 'Ittisak': Ittisak}
 BackgroundList = {'InstructionsPage': InstructionsPageAlt, 'VitelliClass': VitelliClassAlt, 'Outside103105': Outside103105Alt, 'TiredKidClass': TiredKidClassAlt, '103Hallway': Hallway103Alt, '105Hallway': Hallway105Alt, 'CentreRoom': CentreRoomAlt, 'CentreRoomPendar': CentreRoomPendarAlt, 'Centre1012': Centre1012Alt, 'Centre1315': Centre1315Alt, 'Outside110112': Outside110112Alt, 'Classroom110Ittisak': Classroom110_IttisakAlt, 'Classroom110': Classroom110Alt, 'Classroom112': Classroom112Alt, 'Hallway110': Hallway110Alt, 'Hallway112': Hallway112Alt, 'Hallway112BlockedAcid': Hallway112_BlockedAcidAlt, 'Hallway112Acid': Hallway112_AcidAlt, 'Elevator': ElevatorAlt, 'SketchyGuy': SketchyGuyAlt, 'TiredKidSad': TiredKidSadAlt, 'TiredKidHappy': TiredKidHappyAlt, 'VendingMachine': VendingMachineAlt, 'Ittisak': IttisakAlt}
 
 
