@@ -14,7 +14,7 @@ TiredKidDia6 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia6.png')
 TiredKidDia7 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia7.png')
 TiredKidDia8 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia8.png')
 #Pendar Dialogue!
-PendarDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/PendarDialogue1.png')
+PendarDia1 = pygame.image.load('Images/Dialogue/BlockingPeeps/PendarDialogue1.png')
 
 TiredKidDialogue1 = [TiredKidDia1, TiredKidDia15, TiredKidDiaQ1, TiredKidDia3, TiredKidDia4, TiredKidDia45, TiredKidDia5, PendarDia1]
 TiredKidDialogueAlt1 = []
@@ -82,3 +82,21 @@ for image in KamkarDialogue:
     KamkarDialogueAlt.append(scaled_image)
 
 KamkarAllDialogue = {"dia":KamkarDialogueAlt,"ques": KamkarQuestionsAlt} #Combinging lists into one list to swap between questions or dialogue -H.W.
+
+#AcidGirls dialogue -G.P.
+#associate all images to a variable (to be able to call on it)
+AcidGirlsDia05 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia0.5.png')
+AcidGirlsDia1 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia1.png')
+AcidGirlsDia20 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia2.0.png')
+AcidGirlsDia21 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia2.1.png')
+AcidGirlsDia22 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia2.2.png')
+AcidGirlsDia221 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia2.21.png')
+AcidGirlsDia3= pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia3.png')
+AcidGirlsDia4= pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia4.png')
+
+#MathProfs dialogue -G.P.
+MathBlockDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_1.png')
+MathBlockDia2 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_2.png')
+MathBlockDia3 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock3.png')
+MathBlockDia4 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock4.png')
+MathBlockDia5 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock5.png')
