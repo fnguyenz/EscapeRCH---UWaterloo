@@ -184,8 +184,10 @@ for arrow in range(len(ArrowsOriginal)):
 
 #ItemLoading
 MonCan = pygame.image.load('Images/Sprites/MonCan.png')
-Money = pygame.image.load('Images/Sprites/Money.png')
+Money = pygame.image.load('Images/Sprites/5dollars.png')\
+Money = pygame.transform.scale(Money, (200,100))
 Keys = pygame.image.load('Images/Sprites/Keys.png')
-ItemsOriginal = [MonCan, Money, Keys]
+ItemsOriginal = [MonCan, Keys]
 for i in range(len(ItemsOriginal)):
     ItemsOriginal[i] = pygame.transform.scale(ItemsOriginal[i], (100,100))
+ItemsOrginal.append(Money)
