@@ -24,7 +24,7 @@ Hallway103Alt = pygame.transform.scale(Hallway103, (1250,750))           #5
 Hallway105 = pygame.image.load('Images/Backgrounds/105Hallway.jpg')
 Hallway105Alt = pygame.transform.scale(Hallway105, (1250,750))           #6
 
-CentreRoom = pygame.image.load('Images/Backgrounds/CenterRoom.jpg')
+CentreRoom = pygame.image.load('Images/Backgrounds/CentreRoom.png')
 CentreRoomAlt = pygame.transform.scale(CentreRoom, (1250,750))          #7
 
 CentreRoomPendar = pygame.image.load('Images/Backgrounds/CentreRoom-Pendar.png')
@@ -159,7 +159,7 @@ Hallway112Map = pygame.image.load('Images/maps/112hallwaymap.png')              
 
 Room101Map = pygame.image.load('Images/maps/101Map.png')
 
-MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap,'Room101': Room101Map}
+MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, 'Empty103': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112Shocked': Classroom112Map, 'Classroom112Happy': Classroom112Map, 'Classroom112Confused': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap,'Room101': Room101Map}
 
 MapList = {}
 for screen in MapListOriginal:
@@ -186,8 +186,8 @@ for arrow in range(len(ArrowsOriginal)):
 MonCan = pygame.image.load('Images/Sprites/MonCan.png')
 Money = pygame.image.load('Images/Sprites/5dollars.png')
 Money = pygame.transform.scale(Money, (200,100))
-Keys = pygame.image.load('Images/Sprites/Keys.png')
+Keys = pygame.image.load('Images/Sprites/Keys.webp')
 ItemsOriginal = [MonCan, Keys]
 for i in range(len(ItemsOriginal)):
     ItemsOriginal[i] = pygame.transform.scale(ItemsOriginal[i], (100,100))
-ItemsOrginal.append(Money)
+ItemsOriginal.append(Money)

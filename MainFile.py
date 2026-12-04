@@ -337,7 +337,7 @@ while True: #Activates the game loop. -HG
                     map = 7
                 
                 elif Green_left2.collidepoint((MouseX, MouseY)): 
-                    current_screen = 'Classroom112'
+                    current_screen = 'Classroom112Shocked'
                     map = 8
 
             elif current_screen == 'Classroom110' or current_screen == 'Classroom110Ittisak':
@@ -352,7 +352,7 @@ while True: #Activates the game loop. -HG
                     current_screen = 'Classroom110Ittisak'
                     map = 7
                     
-            elif current_screen == 'Classroom112':
+            elif current_screen == 'Classroom112Shocked':
                 if Green_down.collidepoint((MouseX, MouseY)):
                     current_screen = 'Outside110112'
                     map = 9
@@ -559,7 +559,7 @@ while True: #Activates the game loop. -HG
     elif current_screen == 'Ittisak':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
 
-    elif current_screen == 'Classroom112':
+    elif current_screen == 'Classroom112Shocked':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[2], Green_down)
 
