@@ -61,6 +61,8 @@ KamkarDialogueC = pygame.Rect(355,645,300,39)
 
 KeyButton = pygame.Rect(220,420, 100, 100)
 
+InventoryButton = pygame.Rect(1140,50,100,100)
+
 #Colours
 BLACK = (0, 0, 0) #Initializes all the RBG values of each Colour. - HG
 WHITE = (255, 255, 255)
@@ -90,7 +92,7 @@ Money = False
 Keys = False
 
 TiredKid = False
-
+SketchyGuy = False
 Blocked = True
 Acid = True
 Pendar = True
@@ -144,9 +146,16 @@ while True: #Activates the game loop. -HG
                     map = 2
 
                 elif Green_left2.collidepoint((MouseX, MouseY)):
-                    current_screen = 'TiredKidClass'
+                    if Pendar == True:
+                        current_screen = 'TiredKidClass'
+                    else: 
+                        current_screen = 'Empty103'
                     map = 1
-                
+            elif current_screen == 'Empty103':
+                if Green_down.collidepoint((MouseX, MouseY)):
+                    current_screen = 'Outside103105'
+                    map = 0
+
             elif current_screen == 'TiredKidClass':
                 if Green_down.collidepoint((MouseX, MouseY)):
                     current_screen = 'Outside103105'
@@ -176,6 +185,7 @@ while True: #Activates the game loop. -HG
                         D = 1
                         current_screen = 'TiredKidHappy'
                         Pendar = False
+                        Monster = False
                     elif DialogueButtonsAlt[1].collidepoint((MouseX, MouseY)) and D == 0 and Monster == False:
                         D = 3
                     elif DialogueButtonsAlt[2].collidepoint((MouseX, MouseY)) and D == 0:
@@ -211,6 +221,7 @@ while True: #Activates the game loop. -HG
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 'No_D':
                     D_Vending = 0 
                     Monster = True
+                    Money = False
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 0:
                     D_Vending = "No_D" 
                 
@@ -237,6 +248,7 @@ while True: #Activates the game loop. -HG
                 elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 4: 
                     current_screen = '103Hallway' 
                     Money = True #Player has money now -H.W.
+                    SketchyGuy = True #Player has interacted with Sketchy Guy -H.W.
                 
                 elif event.type == MOUSEBUTTONUP and event.button == 1:
                     current_screen = '103Hallway'
@@ -481,6 +493,10 @@ while True: #Activates the game loop. -HG
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(TiredKidDialogueAlt2[D], DialogueButtonsAlt[0])
 
+    elif current_screen == 'Empty103':
+        windowSurface.blit(BackgroundList[current_screen], (0,0))
+        windowSurface.blit(Arrows[2], Green_down)
+
     elif current_screen == '103Hallway':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[1], Green_leftcentre)
@@ -566,6 +582,12 @@ while True: #Activates the game loop. -HG
         MapText = MapFont.render(MapNames[map], True, WHITE)
         MapTextRect = MapText.get_rect(topleft=(0,(WINDOWHEIGHT/3.75)+10))
         windowSurface.blit(MapText, MapTextRect)
+        if Monster == True:
+            windowSurface.blit(ItemsOriginal[0], InventoryButton)
+        if Money == True:
+            windowSurface.blit(ItemsOriginal[1], InventoryButton)
+        if Keys == True:
+            windowSurface.blit(ItemsOriginal[2], InventoryButton)
 
     scaledSurface = pygame.transform.scale(windowSurface, gameSurface.get_size()) #This scales the window surface to the size of the game surface, which is the resizable window. - HG
     gameSurface.blit(scaledSurface, (0, 0))
