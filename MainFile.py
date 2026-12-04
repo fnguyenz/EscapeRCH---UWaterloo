@@ -115,20 +115,36 @@ while True: #Activates the game loop. -HG
             #If it does, it will change the current screen variable to a different screen, which will then be blitted onto the window surface. - HG
             if current_screen == 'Start_Screen':
                 if play_textRect.collidepoint((MouseX, MouseY)): #.collidepoint checks if the mouse click collides with the rectangle of the button. -HG
-                    current_screen = 'VitelliClass'
-                    
+                    current_screen = 'Thinking'
+                    D = 0
                 elif Instruction_rect.collidepoint((MouseX, MouseY)):
                     current_screen = 'InstructionsPage'
             
             elif current_screen == 'InstructionsPage':
                 if backbutton.collidepoint((MouseX, MouseY)):
                     current_screen = 'Start_Screen'
-            
+
+            elif current_screen == 'Thinking':
+                if event.type == MOUSEBUTTONUP and event.button == 1 and D!=2:
+                    D +=1
+                else:
+                    current_screen = 'VitelliClass'
+                    D = 0
+
             elif current_screen == 'VitelliClass':
-                if Green_down.collidepoint((MouseX, MouseY)):
-                    current_screen = 'Outside103105'
-                    map = 0
-            
+                if event.type == MOUSEBUTTONUP and event.button == 1:
+                    if D<2:
+                        D +=1
+                    elif D == 2 and DialogueButtonsAlt[1].collidepoint((MouseX, MouseY)):
+                        D = 3
+                    elif D == 2 and DialogueButtonsAlt[2].collidepoint((MouseX, MouseY)):
+                        D = 4
+                    elif D == 3:
+                        current_screen = 'Outside103105'
+                        map = 0
+                    elif D == 4:
+                        current_screen = 'Start_Screen'
+
             elif current_screen == 'Outside103105':
                 if Green_up.collidepoint((MouseX, MouseY)):
                     if Pendar == True: #Checks if the player has interacted with TiredKid. IF theyve completed his quest this will be false. -HG
@@ -463,13 +479,17 @@ while True: #Activates the game loop. -HG
         windowSurface.blit(Title_text, Title_rect)
         windowSurface.blit(play_text, play_textRect)
         windowSurface.blit(Instruction_text, Instruction_rect)
-        
+
     elif current_screen == 'InstructionsPage':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
-    
+
+    elif current_screen == 'Thinking':
+        windowSurface.fill(BLACK)
+        windowSurface.blit(WakeDialogue[D], DialogueButtons[0])
+
     elif current_screen == 'VitelliClass':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
-        windowSurface.blit(Arrows[2], Green_down)
+        windowSurface.blit(VitelliDialogue[D], DialogueButtons[0])
     
     elif current_screen == 'Outside103105':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
@@ -577,7 +597,7 @@ while True: #Activates the game loop. -HG
         windowSurface.blit(KamkarAllDialogue[KamkarMode][KamkarDia], DialogueButtonsAlt[0])
     
     #This is here because there is no map for the start screen, instructions page, or Vitelli's class. -HG
-    if current_screen != 'Start_Screen' and current_screen != 'InstructionsPage' and current_screen != 'VitelliClass':
+    if current_screen != 'Start_Screen' and current_screen != 'InstructionsPage' and current_screen != 'VitelliClass' and current_screen != 'Thinking':
         windowSurface.blit(MapList[current_screen], (0, 0))
         MapText = MapFont.render(MapNames[map], True, WHITE)
         MapTextRect = MapText.get_rect(topleft=(0,(WINDOWHEIGHT/3.75)+10))

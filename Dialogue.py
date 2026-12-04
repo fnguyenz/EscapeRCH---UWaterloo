@@ -1,5 +1,24 @@
 import pygame
 
+#Waking Dialogue
+WakeDia1 = pygame.image.load('Images/Dialogue/Start/WakeDialogue1.png')
+WakeDia2 = pygame.image.load('Images/Dialogue/Start/WakeDialogue2.png')
+WakeDia3 = pygame.image.load('Images/Dialogue/Start/WakeDialogue3.png')
+WakeDialogue = [WakeDia1, WakeDia2, WakeDia3]
+for image in range(len(WakeDialogue)):
+    WakeDialogue[image] = pygame.transform.scale(WakeDialogue[image], (600, 300))
+
+#Vitelli Dialogue
+VitelliDia1 = pygame.image.load('Images/Dialogue/Vitelli/VitelliDialogue1.png')
+VitelliDia2 = pygame.image.load('Images/Dialogue/Vitelli/VitelliDialogue2.png')
+VitelliDia3 = pygame.image.load('Images/Dialogue/Vitelli/VitelliDialogue3.png')
+VitelliRight = pygame.image.load('Images/Dialogue/Vitelli/VitelliRight.png')
+VitelliWrong = pygame.image.load('Images/Dialogue/Vitelli/VitelliWrong.png')
+
+VitelliDialogue = [VitelliDia1, VitelliDia2, VitelliDia3, VitelliRight, VitelliWrong]
+for image in range(len(VitelliDialogue)):
+    VitelliDialogue[image] = pygame.transform.scale(VitelliDialogue[image], (600, 300))
+
 #TiredKidDialogue
 
 TiredKidDia1 = pygame.image.load('Images/Dialogue/TiredKid/TiredKidDia1.png')
