@@ -110,7 +110,7 @@ ittisakdiaA1 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue1.1.png
 ittisakdiaA2 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue1.2.png')
 ittisakdia2 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue2.png')
 ittisakdia3 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue3.png')
-ittisakdia4 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue4.png')
+ittisakdia4 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogueDone.png')
 ittisakdone = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogueDone.png')
 
 # the minigame/ questions needed to solve for ittisaks help - F.N
