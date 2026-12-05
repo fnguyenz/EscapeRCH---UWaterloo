@@ -605,9 +605,9 @@ while True: #Activates the game loop. -HG
         if Monster == True:
             windowSurface.blit(ItemsOriginal[0], InventoryButton)
         if Money == True:
-            windowSurface.blit(ItemsOriginal[1], InventoryButton)
+            windowSurface.blit(ItemsOriginal[2], (1040,50))
         if Keys == True:
-            windowSurface.blit(ItemsOriginal[2], InventoryButton)
+            windowSurface.blit(ItemsOriginal[1], InventoryButton)
 
     scaledSurface = pygame.transform.scale(windowSurface, gameSurface.get_size()) #This scales the window surface to the size of the game surface, which is the resizable window. - HG
     gameSurface.blit(scaledSurface, (0, 0))
