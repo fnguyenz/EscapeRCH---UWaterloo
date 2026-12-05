@@ -39,7 +39,10 @@ UseVendingMachineButton = pygame.Rect(318, 100, 600, 600)
 Room101Button = pygame.Rect(504,275,64,120)
 TiredKidButton = pygame.Rect(800, 400, 200, 100)
 IttisakButton = pygame.Rect(150, 275, 125, 400)
-
+#Acid Girls buttons -G.P
+AcidGirlsButton = pygame.Rect(400, 250, 450, 400)  # Where the girls are. Change the numbers to fit your background image.
+AcidChoiceL = pygame.Rect(360, 590, 240, 90)       # Left choice ("You guys should've paid more attention...")
+AcidChoiceR = pygame.Rect(705, 590, 185, 90)       # Right choice ("I can help!...")
 #Dialogue Buttons
 DialogueBox = pygame.Rect(475, 450, 600, 300)
 DialogueBox.midtop = (625,450)
@@ -96,7 +99,14 @@ SketchyGuy = False
 Blocked = True
 Acid = True
 Pendar = True
-
+#Acid Girls variables -G.P.
+AcidTalking = False     # True while the dialogue box is on screen
+D_Acid = 0              # Which dialogue image to show (0 to 7)
+AcidHelp = False        # True once the player picks "I can help!"
+AcidHasBase = False     # True when the player is carrying a base 
+AcidBaseRight = False   # True if that base is the correct one, False if it is the wrong one
+AcidConfused = False    # True once the girls say they can't remember the base. This makes them look confused from then on.
+# Acid (already above) is True while the acid is still there. When the player neutralizes it, Acid becomes False and the girls are happy.
 while True: #Activates the game loop. -HG
     for event in pygame.event.get(): #Detects all events that happen in the game, such as mouse clicks, key presses, etc. - HG
         if event.type == QUIT: #What to do if they quit the game - HG
@@ -353,7 +363,13 @@ while True: #Activates the game loop. -HG
                     map = 7
                 
                 elif Green_left2.collidepoint((MouseX, MouseY)): 
-                    current_screen = 'Classroom112Shocked'
+                    if Acid == False: # The acid is gone, so the girls are happy
+                        current_screen = 'Classroom112Happy'
+                    elif AcidConfused == True: # They already said they can't remember the base
+                        current_screen = 'Classroom112Confused'
+                    else: # Default, they just spilled it
+                        current_screen = 'Classroom112Shocked'
+                    AcidTalking = False # No dialogue when the player walks in
                     map = 8
 
             elif current_screen == 'Classroom110' or current_screen == 'Classroom110Ittisak':
@@ -368,10 +384,50 @@ while True: #Activates the game loop. -HG
                     current_screen = 'Classroom110Ittisak'
                     map = 7
                     
-            elif current_screen == 'Classroom112Shocked':
-                if Green_down.collidepoint((MouseX, MouseY)):
-                    current_screen = 'Outside110112'
-                    map = 9
+            elif current_screen == 'Classroom112Shocked' or current_screen == 'Classroom112Confused' or current_screen == 'Classroom112Happy':
+                if AcidTalking == False: # No dialogue is on screen, so the player is just looking around
+                    if Green_down.collidepoint((MouseX, MouseY)): # Back arrow
+                        current_screen = 'Outside110112'
+                        map = 9
+                    elif AcidGirlsButton.collidepoint((MouseX, MouseY)) and Acid == True: # Clicked the girls and the acid is still there
+                        AcidTalking = True # Start the dialogue
+                        if AcidHasBase == True and AcidBaseRight == True: # Brought the right base
+                            D_Acid = 7
+                        elif AcidHasBase == True and AcidBaseRight == False: # Brought the wrong base
+                            D_Acid = 6
+                        elif AcidHelp == True: # Already said they'd help, but has no base yet
+                            D_Acid = 5
+                        else: # First time talking to them
+                            D_Acid = 0
+
+                else: # Dialogue is on screen, so the clicks move the conversation along
+                    if D_Acid == 2: # The choice screen (checked first because the buttons are inside the dialogue box)
+                        if AcidChoiceL.collidepoint((MouseX, MouseY)):
+                            D_Acid = 3 # Rude choice
+                        elif AcidChoiceR.collidepoint((MouseX, MouseY)):
+                            D_Acid = 4 # Help choice
+
+                    elif DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)): # Player clicked the dialogue box
+                        if D_Acid == 0:
+                            D_Acid = 1
+                        elif D_Acid == 1:
+                            D_Acid = 2 # Go to the choice screen, where they say they don't know the base
+                            AcidConfused = True # From now on the girls are confused
+                            current_screen = 'Classroom112Confused' # Switch the background right away
+                        elif D_Acid == 3:
+                            D_Acid = 2 # After the rude reply, go back to the choice
+                        elif D_Acid == 4:
+                            D_Acid = 5
+                        elif D_Acid == 5: # End of "go find a base"
+                            AcidHelp = True # Remember they said yes
+                            AcidTalking = False # Close the dialogue
+                        elif D_Acid == 6: # Wrong base
+                            AcidHasBase = False # Player has to go find another base
+                            AcidTalking = False
+                        elif D_Acid == 7: # Right base, so the acid is neutralized
+                            Acid = False
+                            AcidTalking = False
+                            current_screen = 'Classroom112Happy'
 
             elif current_screen == 'Hallway110':
                 if Green_leftcentre.collidepoint((MouseX, MouseY)):
@@ -579,9 +635,11 @@ while True: #Activates the game loop. -HG
     elif current_screen == 'Ittisak':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
 
-    elif current_screen == 'Classroom112Shocked':
-        windowSurface.blit(BackgroundList[current_screen], (0,0))
-        windowSurface.blit(Arrows[2], Green_down)
+    elif current_screen == 'Classroom112Shocked' or current_screen == 'Classroom112Confused' or current_screen == 'Classroom112Happy':
+        windowSurface.blit(BackgroundList[current_screen], (0,0)) # Draws whichever of the three backgrounds current_screen is
+        windowSurface.blit(Arrows[2], Green_down) # Back arrow
+        if AcidTalking == True: # Only draw the dialogue box while the girls are talking
+            windowSurface.blit(AcidGirlsDialogueAlt[D_Acid], DialogueButtonsAlt[0]) # D_Acid picks which dialogue image (0 to 7)
 
     elif current_screen == 'Hallway110':
         windowSurface.blit(BackgroundList[current_screen], (0,0))

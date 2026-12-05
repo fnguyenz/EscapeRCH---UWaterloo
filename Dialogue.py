@@ -113,6 +113,13 @@ AcidGirlsDia221 = pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia2.21.
 AcidGirlsDia3= pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia3.png')
 AcidGirlsDia4= pygame.image.load('Images/Dialogue/AcidGirls/AcidGirlsDia4.png')
 
+#Putting the acid girls images in a list, so D_Acid in MainFile can pick which one to show -G.P
+AcidGirlsDialogue = [AcidGirlsDia05, AcidGirlsDia1, AcidGirlsDia20, AcidGirlsDia21, AcidGirlsDia22, AcidGirlsDia221, AcidGirlsDia3, AcidGirlsDia4]
+AcidGirlsDialogueAlt = []
+for image in AcidGirlsDialogue:
+    scaled_image = pygame.transform.scale(image, (600, 300)) # Resizes each image to fit the dialogue box
+    AcidGirlsDialogueAlt.append(scaled_image)
+    
 #MathProfs dialogue -G.P.
 MathBlockDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_1.png')
 MathBlockDia2 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_2.png')
