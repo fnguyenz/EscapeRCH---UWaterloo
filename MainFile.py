@@ -37,6 +37,7 @@ SketchyGuyButton = pygame.Rect(700, 225, 150, 400)
 VendingMachineButton = pygame.Rect(0, 200, 250, 550)
 UseVendingMachineButton = pygame.Rect(318, 100, 600, 600)
 Room101Button = pygame.Rect(504,275,64,120)
+MathProfsButton = pygame.Rect(270, 200, 540, 550) # The math profs standing in the hallway -G.P.
 TiredKidButton = pygame.Rect(800, 400, 200, 100)
 IttisakButton = pygame.Rect(150, 275, 125, 400)
 #Acid Girls buttons -G.P
@@ -449,18 +450,18 @@ while True: #Activates the game loop. -HG
                     current_screen = 'Outside110112'
                     map = 9
 
-                elif Room101Button.collidepoint((MouseX, MouseY)): # Clicked the door of Room 101 (works on all three hallway screens now)
-                    if Blocked == True: # The math profs are in the way, so start their dialogue
-                        MathTalking = True
-                        D_Math = 0
-                    elif current_screen == 'Hallway112': # Not blocked and the acid is gone, so go into room 101
-                        current_screen = 'Room101'
-                        KamkarIndex = "Kamkar101"
-                        KamkarBGIndex = 0
-                        KamkarMode = "dia"
-                        KamkarDia = 0
-                        Correct = 0
-                        map = 12
+                elif MathProfsButton.collidepoint((MouseX, MouseY)) and Blocked == True: # Clicked the math profs while they are blocking the way
+                    MathTalking = True
+                    D_Math = 0
+
+                elif Room101Button.collidepoint((MouseX, MouseY)) and Blocked == False and current_screen == 'Hallway112': # Not blocked and the acid is gone, so go into room 101
+                    current_screen = 'Room101'
+                    KamkarIndex = "Kamkar101"
+                    KamkarBGIndex = 0
+                    KamkarMode = "dia"
+                    KamkarDia = 0
+                    Correct = 0
+                    map = 12
 
             elif current_screen == 'Room101': #Screen is in room 101 - H.W.
                 if KamkarMode == 'dia' and KamkarDia == 0 and DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)): #Changes Kamkars dialogue when clicked -H.W.
