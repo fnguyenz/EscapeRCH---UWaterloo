@@ -126,7 +126,13 @@ MathBlockDia2 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_2
 MathBlockDia3 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock3.png')
 MathBlockDia4 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock4.png')
 MathBlockDia5 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock5.png')
-
+#Putting the math profs images in a list, so D_Math in MainFile can pick which one to show -G.P.
+MathBlockDialogue = [MathBlockDia1, MathBlockDia2, MathBlockDia3, MathBlockDia4, MathBlockDia5]
+MathBlockDialogueAlt = []
+for image in MathBlockDialogue:
+    scaled_image = pygame.transform.scale(image, (600, 300)) # Resizes each image to fit the dialogue box
+    MathBlockDialogueAlt.append(scaled_image)
+    
 # Ittisak dialogue
 # coded by fae!!! 
 

@@ -107,6 +107,9 @@ AcidHasBase = False     # True when the player is carrying a base
 AcidBaseRight = False   # True if that base is the correct one, False if it is the wrong one
 AcidConfused = False    # True once the girls say they can't remember the base. This makes them look confused from then on.
 # Acid (already above) is True while the acid is still there. When the player neutralizes it, Acid becomes False and the girls are happy.
+#Math Profs variables -G.P.
+MathTalking = False     # True while the math profs dialogue box is on screen
+D_Math = 0              # Which dialogue image to show (0 to 4)
 while True: #Activates the game loop. -HG
     for event in pygame.event.get(): #Detects all events that happen in the game, such as mouse clicks, key presses, etc. - HG
         if event.type == QUIT: #What to do if they quit the game - HG
@@ -435,17 +438,29 @@ while True: #Activates the game loop. -HG
                     map = 9
             
             elif current_screen == 'Hallway112' or current_screen == 'Hallway112BlockedAcid' or current_screen == 'Hallway112Acid':
-                if Green_rightcentre.collidepoint((MouseX, MouseY)):
+                if MathTalking == True: # The math profs are talking, so clicks move their dialogue along
+                    if DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)):
+                        if D_Math < 4:
+                            D_Math += 1 # Next dialogue image
+                        else:
+                            MathTalking = False # Last image, so close the dialogue (the player is still blocked)
+
+                elif Green_rightcentre.collidepoint((MouseX, MouseY)):
                     current_screen = 'Outside110112'
                     map = 9
+
                 elif current_screen == 'Hallway112' and Room101Button.collidepoint((MouseX, MouseY)):
-                    current_screen = 'Room101'
-                    KamkarIndex = "Kamkar101"
-                    KamkarBGIndex = 0
-                    KamkarMode = "dia"
-                    KamkarDia = 0
-                    Correct = 0
-                    map = 12
+                    if Blocked == True: # The math profs are in the way, so start their dialogue
+                        MathTalking = True
+                        D_Math = 0
+                    else: # Not blocked anymore, so go into room 101 as before
+                        current_screen = 'Room101'
+                        KamkarIndex = "Kamkar101"
+                        KamkarBGIndex = 0
+                        KamkarMode = "dia"
+                        KamkarDia = 0
+                        Correct = 0
+                        map = 12
 
             elif current_screen == 'Room101': #Screen is in room 101 - H.W.
                 if KamkarMode == 'dia' and KamkarDia == 0 and DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)): #Changes Kamkars dialogue when clicked -H.W.
@@ -636,7 +651,7 @@ while True: #Activates the game loop. -HG
         windowSurface.blit(BackgroundList[current_screen], (0,0))
 
     elif current_screen == 'Classroom112Shocked' or current_screen == 'Classroom112Confused' or current_screen == 'Classroom112Happy':
-        windowSurface.blit(BackgroundList[current_screen], (0,0)) # Draws whichever of the three backgrounds current_screen is
+        windowSurface.blit(BackgroundList[current_screen], (0,0)) # Draws whichever of the three backgrounds current_screen is -G.P.
         windowSurface.blit(Arrows[2], Green_down) # Back arrow
         if AcidTalking == True: # Only draw the dialogue box while the girls are talking
             windowSurface.blit(AcidGirlsDialogueAlt[D_Acid], DialogueButtonsAlt[0]) # D_Acid picks which dialogue image (0 to 7)
@@ -644,11 +659,13 @@ while True: #Activates the game loop. -HG
     elif current_screen == 'Hallway110':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[1], Green_leftcentre)
-        
+
     elif current_screen == 'Hallway112' or current_screen == 'Hallway112BlockedAcid' or current_screen == 'Hallway112Acid':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[0], Green_rightcentre)
-
+        if MathTalking == True: # Only draw the dialogue while the math profs are talking -G.P.
+            windowSurface.blit(MathBlockDialogueAlt[D_Math], DialogueButtonsAlt[0])
+        
     elif current_screen == 'Room101':
         windowSurface.blit(KamkarBGroundList[KamkarIndex][KamkarBGIndex], (0,0))
         windowSurface.blit(Arrows[0], Green_rightcentre)
