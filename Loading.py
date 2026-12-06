@@ -2,87 +2,64 @@ import pygame
 from pygame.locals import *
 
 #BackgroundLoading
-InstructionsPage = pygame.image.load('Images/Backgrounds/InstructionsPage2.png')
-InstructionsPageAlt = pygame.transform.scale(InstructionsPage, (1250,750)) #1
+InstructionsPage = pygame.image.load('Images/Backgrounds/InstructionsPage.png')
 backbutton = pygame.Rect(0,0,200,100)
 
 VitelliClass = pygame.image.load('Images/Backgrounds/VitelliClass.jpg')
-VitelliClassAlt = pygame.transform.scale(VitelliClass, (1250,750))         #2
 
 Outside103105 = pygame.image.load('Images/Backgrounds/Outside103105.jpg')
-Outside103105Alt = pygame.transform.scale(Outside103105, (1250,750))      #3
 
 TiredKidClass = pygame.image.load('Images/Backgrounds/TiredKidClass.jpg')
-TiredKidClassAlt = pygame.transform.scale(TiredKidClass, (1250,750))     #4
 
 Empty103 = pygame.image.load('Images/Backgrounds/Empty103.png')
-Empty103Alt = pygame.transform.scale(Empty103, (1250,750))
 
 Hallway103 = pygame.image.load('Images/Backgrounds/103Hallway.jpg')
-Hallway103Alt = pygame.transform.scale(Hallway103, (1250,750))           #5
 
 Hallway105 = pygame.image.load('Images/Backgrounds/105Hallway.jpg')
-Hallway105Alt = pygame.transform.scale(Hallway105, (1250,750))           #6
 
 CentreRoom = pygame.image.load('Images/Backgrounds/CentreRoom.png')
-CentreRoomAlt = pygame.transform.scale(CentreRoom, (1250,750))          #7
 
 CentreRoomPendar = pygame.image.load('Images/Backgrounds/CentreRoom-Pendar.png')
-CentreRoomPendarAlt = pygame.transform.scale(CentreRoomPendar, (1250,750))  
 
 Centre1012 = pygame.image.load('Images/Backgrounds/Centre1012.jpg')
-Centre1012Alt = pygame.transform.scale(Centre1012, (1250,750))          #8
 
 Centre1315 = pygame.image.load('Images/Backgrounds/Centre1315.jpg')
-Centre1315Alt = pygame.transform.scale(Centre1315, (1250,750))          #9
 
 Outside110112 = pygame.image.load('Images/Backgrounds/Outside-110-112.jpg')
-Outside110112Alt = pygame.transform.scale(Outside110112, (1250,750))
 
 Classroom110_Ittisak = pygame.image.load('Images/Backgrounds/Classroom110_Ittisak.png')
-Classroom110_IttisakAlt = pygame.transform.scale(Classroom110_Ittisak, (1250,750))
 
 Classroom110 = pygame.image.load('Images/Backgrounds/Classroom110.jpg')
-Classroom110Alt = pygame.transform.scale(Classroom110, (1250,750))
 
 Classroom112_shocked = pygame.image.load('Images/Backgrounds/Acid-Girls_Shocked.png')
-Classroom112_shockedAlt = pygame.transform.scale(Classroom112_shocked, (1250,750))
 
 Classroom112_confused = pygame.image.load('Images/Backgrounds/Acid-Girls_Confused.png')
-Classroom112_confusedAlt = pygame.transform.scale(Classroom112_confused, (1250,750))
 
 Classroom112_happy = pygame.image.load('Images/Backgrounds/Acid-Girls_Happy.png')
-Classroom112_happyAlt = pygame.transform.scale(Classroom112_happy, (1250,750))
 
 Hallway110 = pygame.image.load('Images/Backgrounds/110Hallway.jpg')
-Hallway110Alt = pygame.transform.scale(Hallway110, (1250,750))
 
 Hallway112 = pygame.image.load('Images/Backgrounds/112Hallway.png')
-Hallway112Alt = pygame.transform.scale(Hallway112, (1250,750))
 
 Hallway112_BlockedAcid = pygame.image.load('Images/Backgrounds/112Hallway_Blocked_Acid.png')
-Hallway112_BlockedAcidAlt = pygame.transform.scale(Hallway112_BlockedAcid, (1250,750))
 
 Hallway112_Acid = pygame.image.load('Images/Backgrounds/112Hallway_Acid.png')
-Hallway112_AcidAlt = pygame.transform.scale(Hallway112_Acid, (1250,750))
 
 Elevator = pygame.image.load('Images/Backgrounds/Elevator.jpg')
-ElevatorAlt = pygame.transform.scale(Elevator, (1250,750))
 
 SketchyGuy = pygame.image.load('Images/Backgrounds/SktechyGuy-Closeup.jpg')
-SketchyGuyAlt = pygame.transform.scale(SketchyGuy, (1250,750))
 
 TiredKidSad = pygame.image.load('Images/Backgrounds/TiredKid-Tired.jpg')
-TiredKidSadAlt = pygame.transform.scale(TiredKidSad, (1250,750))
 
 TiredKidHappy = pygame.image.load('Images/Backgrounds/TiredKid-Happy.jpg')
-TiredKidHappyAlt = pygame.transform.scale(TiredKidHappy, (1250,750))
 
 VendingMachine = pygame.image.load('Images/Backgrounds/VendingMachine.jpg')
-VendingMachineAlt = pygame.transform.scale(VendingMachine, (1250,750))
 
 Ittisak = pygame.image.load('Images/Backgrounds/IttisakCloseUp.png')
-IttisakAlt = pygame.transform.scale(Ittisak, (1250,750))
+
+OpenElevator = pygame.image.load('Images/Backgrounds/OpenElevator.jpg')
+
+Ending = pygame.image.load('Images/Backgrounds/Ending.png')
 
 def CroppingImages(image): #gets rid of invisible pixels in image and scales it to the background -H.W.
     visible_bounds = image.get_bounding_rect() # Finds only visible pixels of image -H.W.
@@ -124,8 +101,11 @@ KamkarMainAlt = [Kamkar101Alt, Kamkar_No_KeyAlt, Kamkar_LeaveAlt]
 OriginalKamkarBGroundList = {'Kamkar101': KamkarMain, 'KamkarRight':Kamkar_Right, 'KamkarWrong': Kamkar_Wrong}
 KamkarBGroundList = {'Kamkar101': KamkarMainAlt, 'KamkarRight': Kamrkar_RightAlt, 'KamkarWrong': Kamkar_WrongAlt}
 
-OriginalBackgroundList = {'InstructionsPage': InstructionsPage, 'VitelliClass': VitelliClass, 'Outside103105': Outside103105, 'TiredKidClass': TiredKidClass, 'Empty103': Empty103, '103Hallway': Hallway103, '105Hallway': Hallway105, 'CentreRoom': CentreRoom, 'CentreRoomPendar': CentreRoomPendar, 'Centre1012': Centre1012, 'Centre1315': Centre1315, 'Outside110112': Outside110112, 'Classroom110Ittisak': Classroom110_Ittisak, 'Classroom110': Classroom110, 'Classroom112Shocked': Classroom112_shocked, 'Classroom112Happy': Classroom112_happy, 'Classroom112Confused': Classroom112_confused, 'Hallway110': Hallway110, 'Hallway112': Hallway112, 'Hallway112BlockedAcid': Hallway112_BlockedAcid, 'Hallway112Acid': Hallway112_Acid, 'Elevator': Elevator, 'SketchyGuy': SketchyGuy, 'TiredKidSad': TiredKidSad, 'TiredKidHappy': TiredKidHappy, 'VendingMachine': VendingMachine, 'Ittisak': Ittisak}
-BackgroundList = {'InstructionsPage': InstructionsPageAlt, 'VitelliClass': VitelliClassAlt, 'Outside103105': Outside103105Alt, 'TiredKidClass': TiredKidClassAlt, 'Empty103': Empty103Alt, '103Hallway': Hallway103Alt, '105Hallway': Hallway105Alt, 'CentreRoom': CentreRoomAlt, 'CentreRoomPendar': CentreRoomPendarAlt, 'Centre1012': Centre1012Alt, 'Centre1315': Centre1315Alt, 'Outside110112': Outside110112Alt, 'Classroom110Ittisak': Classroom110_IttisakAlt, 'Classroom110': Classroom110Alt, 'Classroom112Shocked': Classroom112_shockedAlt, 'Classroom112Happy': Classroom112_happyAlt, 'Classroom112Confused': Classroom112_confusedAlt, 'Hallway110': Hallway110Alt, 'Hallway112': Hallway112Alt, 'Hallway112BlockedAcid': Hallway112_BlockedAcidAlt, 'Hallway１１２Acid': Hallway１１２_AcidAlt, 'Elevator': ElevatorAlt, 'SketchyGuy': SketchyGuyAlt, 'TiredKidSad': TiredKidSadAlt, 'TiredKidHappy': TiredKidHappyAlt, 'VendingMachine': VendingMachineAlt, 'Ittisak': IttisakAlt}
+OriginalBackgroundList = {'Ending': Ending, 'InstructionsPage': InstructionsPage, 'VitelliClass': VitelliClass, 'Outside103105': Outside103105, 'TiredKidClass': TiredKidClass, 'Empty103': Empty103, '103Hallway': Hallway103, '105Hallway': Hallway105, 'CentreRoom': CentreRoom, 'CentreRoomPendar': CentreRoomPendar, 'Centre1012': Centre1012, 'Centre1315': Centre1315, 'Outside110112': Outside110112, 'Classroom110Ittisak': Classroom110_Ittisak, 'Classroom110': Classroom110, 'Classroom112Shocked': Classroom112_shocked, 'Classroom112Happy': Classroom112_happy, 'Classroom112Confused': Classroom112_confused, 'Hallway110': Hallway110, 'Hallway112': Hallway112, 'Hallway112BlockedAcid': Hallway112_BlockedAcid, 'Hallway112Acid': Hallway112_Acid, 'Elevator': Elevator, 'SketchyGuy': SketchyGuy, 'TiredKidSad': TiredKidSad, 'TiredKidHappy': TiredKidHappy, 'VendingMachine': VendingMachine, 'Ittisak': Ittisak, 'OpenElevator': OpenElevator}
+BackgroundList = {}
+for key in OriginalBackgroundList:
+    BackgroundList[key] = pygame.transform.scale(OriginalBackgroundList[key], (1250,750))
+#BackgroundList = {'InstructionsPage': InstructionsPageAlt, 'VitelliClass': VitelliClassAlt, 'Outside103105': Outside103105Alt, 'TiredKidClass': TiredKidClassAlt, 'Empty103': Empty103Alt, '103Hallway': Hallway103Alt, '105Hallway': Hallway105Alt, 'CentreRoom': CentreRoomAlt, 'CentreRoomPendar': CentreRoomPendarAlt, 'Centre1012': Centre1012Alt, 'Centre1315': Centre1315Alt, 'Outside110112': Outside110112Alt, 'Classroom110Ittisak': Classroom110_IttisakAlt, 'Classroom110': Classroom110Alt, 'Classroom112Shocked': Classroom112_shockedAlt, 'Classroom112Happy': Classroom112_happyAlt, 'Classroom112Confused': Classroom112_confusedAlt, 'Hallway110': Hallway110Alt, 'Hallway112': Hallway112Alt, 'Hallway112BlockedAcid': Hallway112_BlockedAcidAlt, 'Hallway112Acid': Hallway112_AcidAlt, 'Elevator': ElevatorAlt, 'SketchyGuy': SketchyGuyAlt, 'TiredKidSad': TiredKidSadAlt, 'TiredKidHappy': TiredKidHappyAlt, 'VendingMachine': VendingMachineAlt, 'Ittisak': IttisakAlt}
 
 
 
@@ -162,7 +142,7 @@ Hallway112Map = pygame.image.load('Images/maps/112hallwaymap.png')              
 
 Room101Map = pygame.image.load('Images/maps/101Map.png')
 
-MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, 'Empty103': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112Shocked': Classroom112Map, 'Classroom112Happy': Classroom112Map, 'Classroom112Confused': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap,'Room101': Room101Map}
+MapListOriginal = {'Outside103105': Outside103105Map, 'TiredKidClass': TiredKidClassMap, 'Empty103': TiredKidClassMap, '103Hallway': Hallway103Map, '105Hallway': Hallway105Map, 'CentreRoom': CentreMap, 'CentreRoomPendar': CentreMap, 'Centre1012': CentreMapUp, 'Centre1315': CentreMapDown, 'Classroom110': Classroom110Map, 'Classroom110Ittisak': Classroom110Map, 'Ittisak': Classroom110Map, 'Classroom112Shocked': Classroom112Map, 'Classroom112Happy': Classroom112Map, 'Classroom112Confused': Classroom112Map, 'Outside110112': Outside110112Map, 'Hallway110': Hallway110Map, 'Hallway112': Hallway112Map, 'Hallway112BlockedAcid': Hallway112Map, 'Hallway112Acid': Hallway112Map, 'Elevator': Hallway103Map, 'OpenElevator': Hallway103Map, 'SketchyGuy': Hallway103Map, 'VendingMachine': Hallway103Map, 'TiredKidSad': TiredKidClassMap, 'TiredKidHappy': TiredKidClassMap,'Room101': Room101Map}
 
 MapList = {}
 for screen in MapListOriginal:
@@ -185,12 +165,29 @@ Arrows = [GreenRightPic, GreenLeftPic, GreenDownPic, GreenUpPic]
 for arrow in range(len(ArrowsOriginal)):
     Arrows[arrow] = pygame.transform.scale(ArrowsOriginal[arrow], (100,100))
 
-#ItemLoading
+#Inventory - HG
+Inventory = pygame.image.load('Images/Sprites/Inventory.png')
+Inventory = pygame.transform.scale(Inventory, (306,108))
+
+#ItemLoading - HG
 MonCan = pygame.image.load('Images/Sprites/MonCan.png')
 Money = pygame.image.load('Images/Sprites/5dollars.png')
-Money = pygame.transform.scale(Money, (200,100))
 Keys = pygame.image.load('Images/Sprites/Keys.webp')
-ItemsOriginal = [MonCan, Keys]
+HCl = pygame.image.load('Images/Sprites/HCl.png')
+WaterBottle = pygame.image.load('Images/Sprites/WaterBottle.png')
+NaOH = pygame.image.load('Images/Sprites/NaOH.png')
+
+ItemsOriginal = [MonCan, Keys, Money, HCl, WaterBottle, NaOH]
 for i in range(len(ItemsOriginal)):
-    ItemsOriginal[i] = pygame.transform.scale(ItemsOriginal[i], (100,100))
-ItemsOriginal.append(Money)
+    if i == 2:
+        ItemsOriginal[i] = pygame.transform.scale(ItemsOriginal[i], (83, 43))
+    else:
+        ItemsOriginal[i] = pygame.transform.scale(ItemsOriginal[i], (85,85))
+
+#BaseChoosing
+HClChoice = pygame.image.load('Images/Sprites/HCl.png')
+WaterChoice = pygame.image.load('Images/Sprites/WaterBottle.png')
+NaOHChoice = pygame.image.load('Images/Sprites/NaOH.png')
+ChoiceItems = [HClChoice, WaterChoice, NaOHChoice]
+for i in range(len(ChoiceItems)):
+    ChoiceItems[i] = pygame.transform.scale(ChoiceItems[i], (150, 150))

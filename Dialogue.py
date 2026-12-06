@@ -123,7 +123,19 @@ AcidGirlsDialogueAlt = []
 for image in AcidGirlsDialogue:
     scaled_image = pygame.transform.scale(image, (600, 300)) # Resizes each image to fit the dialogue box
     AcidGirlsDialogueAlt.append(scaled_image)
-    
+
+# Dial for when speaking to different people about acid - GP/HG
+AcidQuestion = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/Acid Question.png')
+HClBase = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/HClBase.png')
+WaterBase = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/WaterBase.png')
+RightBase = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/RightBase.png')
+AcidPourQ = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/AcidPourQ.png')
+GoBack = pygame.image.load('Images/Dialogue/ExtraAcidDialogue/GoBack.png')
+
+WhichAcidDia = [AcidQuestion, HClBase, WaterBase, RightBase, AcidPourQ, GoBack]
+for image in range(len(WhichAcidDia)):
+    WhichAcidDia[image] = pygame.transform.scale(WhichAcidDia[image], (600, 300))
+
 #MathProfs dialogue -G.P.
 MathBlockDia1 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_1.png')
 MathBlockDia2 = pygame.image.load('Images/Dialogue/PeopleBlockingYou/MathBlock_2.png')
