@@ -449,11 +449,11 @@ while True: #Activates the game loop. -HG
                     current_screen = 'Outside110112'
                     map = 9
 
-                elif current_screen == 'Hallway112' and Room101Button.collidepoint((MouseX, MouseY)):
+                elif Room101Button.collidepoint((MouseX, MouseY)): # Clicked the door of Room 101 (works on all three hallway screens now)
                     if Blocked == True: # The math profs are in the way, so start their dialogue
                         MathTalking = True
                         D_Math = 0
-                    else: # Not blocked anymore, so go into room 101 as before
+                    elif current_screen == 'Hallway112': # Not blocked and the acid is gone, so go into room 101
                         current_screen = 'Room101'
                         KamkarIndex = "Kamkar101"
                         KamkarBGIndex = 0
