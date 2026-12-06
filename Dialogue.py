@@ -53,10 +53,11 @@ SketchyKid2 = pygame.image.load('Images/Dialogue/SketchyKid/10.png')
 SketchyKid3 = pygame.image.load('Images/Dialogue/SketchyKid/11.png')
 SketchyKid4 = pygame.image.load('Images/Dialogue/SketchyKid/12.png')
 SketchyKid5 = pygame.image.load('Images/Dialogue/SketchyKid/13.png')
+SketchyKid_Complete = pygame.image.load('Images/Dialogue/SketchyKid/17.png')
 
 
 #forming list of dialogue Images -H.W.
-SketchyKidDialogue = [SketchyKid1, SketchyKid2, SketchyKid3, SketchyKid4, SketchyKid5]
+SketchyKidDialogue = [SketchyKid1, SketchyKid2, SketchyKid3, SketchyKid4, SketchyKid5, SketchyKid_Complete]
 SketchyKidDialogueAlt = []
 #Creating Alt dialogue, containing resized images -H.W.
 for image in SketchyKidDialogue:
@@ -66,9 +67,10 @@ for image in SketchyKidDialogue:
 #Vending Machine Dialogue -H.W.
 VendingMachine1 = pygame.image.load('Images/Dialogue/VendingMachine/VendingMachine_Money.png')
 VendingMachine2 = pygame.image.load('Images/Dialogue/VendingMachine/VendingMachine_No_Money.png')
+VendingMachine3 = pygame.image.load('Images/Dialogue/VendingMachine/VendingMachine_Used.png')
 
 #Forming List -H.W.
-VendingMachineDialogue = [VendingMachine1, VendingMachine2]
+VendingMachineDialogue = [VendingMachine1, VendingMachine2, VendingMachine3]
 VendingMachineDialogueAlt = []
 #Creating Alt dialogue, containing resized images -H.W.
 for image in VendingMachineDialogue:
@@ -78,6 +80,7 @@ for image in VendingMachineDialogue:
 #Kamkar
 Kamkar1 = pygame.image.load('Images/Dialogue/Kamkar/2.png')
 Kamkar2 = pygame.image.load('Images/Dialogue/Kamkar/3.png')
+
 #loading Kamkar Dialogue and questions, resizing them -H.W.
 
 #Kamkar Questions
@@ -93,8 +96,9 @@ for image in KamkarQuestions:
     KamkarQuestionsAlt.append(scaled_image)
 
 Kamkar3 = pygame.image.load('Images/Dialogue/Kamkar/8.png')
+Kamkar4 = pygame.image.load('Images/Dialogue/Kamkar/19.png')
 
-KamkarDialogue = [Kamkar1, Kamkar2, Kamkar3]
+KamkarDialogue = [Kamkar1, Kamkar2, Kamkar3, Kamkar4]
 KamkarDialogueAlt = []
 for image in KamkarDialogue:
     scaled_image = pygame.transform.scale(image, (600, 300))

@@ -237,23 +237,29 @@ while True: #Activates the game loop. -HG
 
                 elif SketchyGuyButton.collidepoint((MouseX, MouseY)):
                     current_screen = 'SketchyGuy'
-                    D_Sketchy = 0 # Represents Index of dialogue for Sketchy Guy that is blitted onto the screen
-
+                    if SketchyGuy == False: #Checks if the player has already interacted with Sketchy Guy -H.W.
+                        D_Sketchy = 0 # Represents Index of dialogue for Sketchy Guy that is blitted onto the screen
+                    elif SketchyGuy == True: #If the player has already interacted with Sketchy Guy -H.W.
+                        D_Sketchy = 5 # Represents Index of dialogue for Sketchy Guy that is blitted onto the screen
                 elif VendingMachineButton.collidepoint((MouseX, MouseY)):
                     current_screen = 'VendingMachine'
                     D_Vending = 'No_D' # Variable is used to set dialogue when interacting with vending machine, when vending machine is clicked, will become number to index the vending machine dialogue list, when string signals not to blit dialogue -H.W.
         
             elif current_screen == 'VendingMachine':
-                if UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False and D_Vending == 'No_D':
+                if UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False and D_Vending == 'No_D' and Monster == False: #Checks if the player has money, if they do not have money and the dialogue is not on screen, it will set the dialogue to the first dialogue -H.W.
                     D_Vending = 1 
-                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False  and D_Vending == 1:
+                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == False  and D_Vending == 1 and Monster == False:
                     D_Vending = "No_D" 
-                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 'No_D':
+                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 'No_D' and Monster == False:
                     D_Vending = 0 
                     Monster = True
                     Money = False
-                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 0:
+                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 0 and Monster == False:
                     D_Vending = "No_D" 
+                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Monster == True and D_Vending == 'No_D':
+                    D_Vending = 2
+                elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Monster == True and D_Vending == 2:
+                    D_Vending = "No_D"
                 
                 elif Green_leftcentre.collidepoint((MouseX, MouseY)):
                     current_screen = '103Hallway'
@@ -265,22 +271,26 @@ while True: #Activates the game loop. -HG
                     map = 2
 
             elif current_screen == 'SketchyGuy':
-                if SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 0: #The Main dialogue button collides with the mouse and it is the first dialogue of Sketchy Guy -H.W.
-                    D_Sketchy = 1 
-                elif SketchyDialogueButtons[1].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
-                    D_Sketchy = 2 
-                elif SketchyDialogueButtons[2].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
-                    D_Sketchy = 3 
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 2: 
-                    D_Sketchy = 4 
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 3: 
-                    D_Sketchy = 1 
-                elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 4: 
-                    current_screen = '103Hallway' 
-                    Money = True #Player has money now -H.W.
-                    SketchyGuy = True #Player has interacted with Sketchy Guy -H.W.
-                
-                elif event.type == MOUSEBUTTONUP and event.button == 1:
+                if SketchyGuy == False: #Checks if the player has already interacted with Sketchy Guy -H.W.
+                    if SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 0: #The Main dialogue button collides with the mouse and it is the first dialogue of Sketchy Guy -H.W.
+                        D_Sketchy = 1 
+                    elif SketchyDialogueButtons[1].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
+                       D_Sketchy = 2 
+                    elif SketchyDialogueButtons[2].collidepoint((MouseX, MouseY)) and D_Sketchy == 1: 
+                        D_Sketchy = 3 
+                    elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 2: 
+                        D_Sketchy = 4 
+                    elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 3: 
+                        D_Sketchy = 1 
+                    elif SketchyDialogueButtons[0].collidepoint((MouseX, MouseY)) and D_Sketchy == 4: 
+                        current_screen = '103Hallway' 
+                        Money = True #Player has money now -H.W.
+                        SketchyGuy = True #Player has interacted with Sketchy Guy -H.W.
+
+                    elif event.type == MOUSEBUTTONUP and event.button == 1:
+                        current_screen = '103Hallway'
+                        map = 2
+                elif event.type == MOUSEBUTTONUP and event.button == 1: # statement is inside the larger if statement and also outside, because if it is only outside the player isn't able to leave if Sketchy_Guy == False- H.W.
                     current_screen = '103Hallway'
                     map = 2
 
@@ -446,20 +456,25 @@ while True: #Activates the game loop. -HG
                         else:
                             MathTalking = False # Last image, so close the dialogue (the player is still blocked)
 
-                elif Green_rightcentre.collidepoint((MouseX, MouseY)):
+                if Green_rightcentre.collidepoint((MouseX, MouseY)):
                     current_screen = 'Outside110112'
                     map = 9
-
+                    
                 elif MathProfsButton.collidepoint((MouseX, MouseY)) and Blocked == True: # Clicked the math profs while they are blocking the way
                     MathTalking = True
                     D_Math = 0
 
-                elif Room101Button.collidepoint((MouseX, MouseY)) and Blocked == False and current_screen == 'Hallway112': # Not blocked and the acid is gone, so go into room 101
+                elif current_screen == 'Hallway112' and Green_up.collidepoint((MouseX, MouseY)):
                     current_screen = 'Room101'
-                    KamkarIndex = "Kamkar101"
-                    KamkarBGIndex = 0
+                    if Keys == False: #Checks if the player has the Keys -H.W.
+                        KamkarIndex = "Kamkar101"
+                        KamkarBGIndex = 0
+                        KamkarDia = 0
+                    elif Keys == True:
+                        KamkarIndex = "Kamkar101"
+                        KamkarBGIndex = 2
+                        KamkarDia = 3
                     KamkarMode = "dia"
-                    KamkarDia = 0
                     Correct = 0
                     map = 12
 
@@ -539,6 +554,7 @@ while True: #Activates the game loop. -HG
                     KamkarBGIndex = 1
                     Keys = True #Player has the keys now -H.W.
                     print("Key clicked")
+                #elif KamkarMode == 'dia' and KamkarDia ==3
 
                 if Green_rightcentre.collidepoint((MouseX, MouseY)):
                     current_screen = 'Hallway112'
@@ -660,13 +676,15 @@ while True: #Activates the game loop. -HG
     elif current_screen == 'Hallway110':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[1], Green_leftcentre)
-
+        
     elif current_screen == 'Hallway112' or current_screen == 'Hallway112BlockedAcid' or current_screen == 'Hallway112Acid':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
         windowSurface.blit(Arrows[0], Green_rightcentre)
         if MathTalking == True: # Only draw the dialogue while the math profs are talking -G.P.
             windowSurface.blit(MathBlockDialogueAlt[D_Math], DialogueButtonsAlt[0])
-        
+        if current_screen == 'Hallway112':
+            windowSurface.blit(Arrows[3], Green_up)
+
     elif current_screen == 'Room101':
         windowSurface.blit(KamkarBGroundList[KamkarIndex][KamkarBGIndex], (0,0))
         windowSurface.blit(Arrows[0], Green_rightcentre)

@@ -95,7 +95,7 @@ Kamkar_2 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_2.png')
 Kamkar_3 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_3.png')
 Kamkar_4 = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_4.png')
 
-Kamkar_Right = [Kamkar_1, Kamkar_2, Kamkar_3, Kamkar_4]
+Kamkar_Right = [Kamkar_1, Kamkar_2, Kamkar_3, Kamkar_4,]
 Kamrkar_RightAlt = [] 
 for image in Kamkar_Right:
     scaled_image = CroppingImages(image)
@@ -115,8 +115,11 @@ for image in Kamkar_Wrong:
 Kamkar_No_Key = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_No_Key.png')
 Kamkar_No_KeyAlt = CroppingImages(Kamkar_No_Key)
 
-KamkarMain = [Kamkar101,Kamkar_No_Key]
-KamkarMainAlt = [Kamkar101Alt, Kamkar_No_KeyAlt]
+Kamkar_Leave = pygame.image.load('Images/Backgrounds/101Kamkar/Kamkar_Leave.png')
+Kamkar_LeaveAlt = CroppingImages(Kamkar_Leave)
+
+KamkarMain = [Kamkar101,Kamkar_No_Key, Kamkar_Leave]
+KamkarMainAlt = [Kamkar101Alt, Kamkar_No_KeyAlt, Kamkar_LeaveAlt]
 
 OriginalKamkarBGroundList = {'Kamkar101': KamkarMain, 'KamkarRight':Kamkar_Right, 'KamkarWrong': Kamkar_Wrong}
 KamkarBGroundList = {'Kamkar101': KamkarMainAlt, 'KamkarRight': Kamrkar_RightAlt, 'KamkarWrong': Kamkar_WrongAlt}
