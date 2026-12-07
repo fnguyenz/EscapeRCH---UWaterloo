@@ -17,7 +17,6 @@ gameSurface = pygame.display.set_mode((WINDOWWIDTH,WINDOWHEIGHT), pygame.RESIZAB
 windowSurface = pygame.Surface((1250, 750)) #Another window, this one is the original size of the window, and is used to blit all the images onto. This is then scaled to this game surface. - HG
 pygame.display.set_caption('MainFile')
 
-
 #Primary buttons
 Green_right = pygame.Rect(1150,250,100,100) #pygame.rect makes a rectangle object, the first two numbers are the x and y coordinates of the top left corner, the second two numbers are the width and height of the rectangle. -HG
 Green_left = pygame.Rect(0,250,100,100)
@@ -137,6 +136,7 @@ AcidHasBase = False     # True when the player is carrying a base
 AcidBaseRight = False   # True if that base is the correct one, False if it is the wrong one
 AcidConfused = False    # True once the girls say they can't remember the base. This makes them look confused from then on.
 ChoosingBase = False
+AcidGirlsDone = False   # True once the girls have thanked the player (acid girls quest is finished) -G.P.
 # Acid (already above) is True while the acid is still there. When the player neutralizes it, Acid becomes False and the girls are happy.
 #Math Profs variables -G.P.
 MathTalking = False     # True while the math profs dialogue box is on screen
@@ -504,7 +504,7 @@ while True: #Activates the game loop. -HG
                     if Green_down.collidepoint((MouseX, MouseY)): # Back arrow
                         current_screen = 'Outside110112'
                         map = 9
-                    elif AcidGirlsButton.collidepoint((MouseX, MouseY)) and Acid == True: # Clicked the girls and the acid is still there
+                    elif AcidGirlsButton.collidepoint((MouseX, MouseY)) and AcidGirlsDone == False: # Clicked the girls and they haven't thanked the player yet
                         AcidTalking = True # Start the dialogue
                         if AcidHasBase == True and AcidBaseRight == True: # Brought the right base
                             D_Acid = 7
@@ -541,8 +541,10 @@ while True: #Activates the game loop. -HG
                             AcidTalking = False
                         elif D_Acid == 7: # Right base, so the acid is neutralized
                             Acid = False
+                            AcidGirlsDone = True # The girls have thanked the player, so the quest is finished
                             AcidTalking = False
                             current_screen = 'Classroom112Happy'
+
 
             elif current_screen == 'Hallway110':
                 if Green_leftcentre.collidepoint((MouseX, MouseY)):
@@ -557,6 +559,7 @@ while True: #Activates the game loop. -HG
                         elif D_Math == 4:
                             MathTalking = False # Last image, so close the dialogue (the player is still blocked) - GP
                             current_screen = 'Outside110112'
+                            map = 9
 
                 elif AcidTalking == True: # If they clicked on Ittisak after learning people have bases fromt the Acid Girls - HG
                     if DiaCenter1.collidepoint((MouseX, MouseY)):
@@ -598,7 +601,7 @@ while True: #Activates the game loop. -HG
                     ChoosingBase = False
                     D = 0
 
-                elif MathProfsButton.collidepoint((MouseX, MouseY)) and Blocked == True and MathTalking == False: # Clicked the math profs while they are blocking the way
+                elif MathProfsButton.collidepoint((MouseX, MouseY)) and current_screen == 'Hallway112BlockedAcid' and MathTalking == False: # Clicked the math profs, who only appear on the blocked + acid hallway picture
                     MathTalking = True
                     D_Math = 0
 
