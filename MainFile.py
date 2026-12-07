@@ -561,6 +561,10 @@ while True: #Activates the game loop. -HG
                             current_screen = 'Outside110112'
                             map = 9
 
+                elif AcidButton.collidepoint((MouseX, MouseY)) and AcidHelp == True and AcidTalking == False:
+                    D = 4
+                    ChoosingBase = True
+
                 elif AcidTalking == True: # If they clicked on Ittisak after learning people have bases fromt the Acid Girls - HG
                     if DiaCenter1.collidepoint((MouseX, MouseY)):
                         D = 2
@@ -591,10 +595,6 @@ while True: #Activates the game loop. -HG
                     AcidTalking = False
                     ChoosingBase = False
                     D = 0
-
-                elif AcidButton.collidepoint((MouseX, MouseY)) and AcidHelp == True:
-                    D = 4
-                    ChoosingBase = True
 
                 elif IttisakButton2.collidepoint((MouseX, MouseY)) and Blocked == False and Acid == True and AcidHelp == True and Water == False: #Makes it so they can only ask ittisak after thyev spoken to the acid girls and if they dotn already have water. Additonally they acid cannot be present.
                     AcidTalking = True
