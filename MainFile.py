@@ -44,6 +44,11 @@ IttisakButton = pygame.Rect(150, 275, 125, 400) #HG/FN
 IttisakButton2 = pygame.Rect(925, 200, 250, 500) #HG
 ElevatorButton = pygame.Rect(400, 50, 500, 650) #HG
 
+SketchyGuyButton = pygame.Rect(700, 225, 150, 400)
+VendingMachineButton = pygame.Rect(0, 200, 250, 550)
+UseVendingMachineButton = pygame.Rect(318, 100, 600, 600)
+Room101Button = pygame.Rect(504,275,64,120)
+TiredKidButton = pygame.Rect(800, 400, 200, 100)
 #Acid Girls buttons -G.P
 AcidGirlsButton = pygame.Rect(400, 250, 450, 400)  # Where the girls are. Change the numbers to fit your background image. GP
 AcidChoiceL = pygame.Rect(360, 590, 240, 90)       # Left choice ("You guys should've paid more attention...")
@@ -52,6 +57,12 @@ AcidButton = pygame.Rect(325,450,400,150)
 WaterButton = pygame.Rect(350,550,150,150)
 HClButton = pygame.Rect(550,550,150,150)
 NaOHButton = pygame.Rect(750,550,150,150)
+
+# Ittisak Choice Buttons - F.N
+IttisakChoiceL = pygame.Rect(360, 618, 246, 100)
+IttisakChoiceR = pygame.Rect(644, 618, 246, 100)
+IttisakQuestion = 0
+MinigameCorrect = [0, 0, 0]
 
 #Dialogue Buttons
 DialogueBox = pygame.Rect(475, 450, 600, 300) #HG
@@ -130,6 +141,11 @@ ChoosingBase = False
 #Math Profs variables -G.P.
 MathTalking = False     # True while the math profs dialogue box is on screen
 D_Math = 0              # Which dialogue image to show (0 to 4)
+
+# Ittisak Variables - F.N
+IttisakQuiz = False # changes to true if you give him help
+D_Ittisak = 0 # changes as the dialogue continues
+
 
 while True: #Activates the game loop. -HG
     for event in pygame.event.get(): #Detects all events that happen in the game, such as mouse clicks, key presses, etc. - HG
@@ -436,17 +452,53 @@ while True: #Activates the game loop. -HG
                     map = 8
 
             elif current_screen == 'Classroom110' or current_screen == 'Classroom110Ittisak':
-                if Green_down.collidepoint((MouseX, MouseY)):
-                    current_screen = 'Outside110112'
-                    map = 9
-                elif IttisakButton.collidepoint((MouseX, MouseY)) and Blocked == True:
-                    current_screen = 'Ittisak'
-
+                # Dialogue has not begun yet
+                    if Green_down.collidepoint((MouseX, MouseY)):
+                        current_screen = 'Outside110112'
+                        map = 9
+                    elif IttisakButton.collidepoint((MouseX, MouseY)) and Blocked == True:
+                        # Begin the dialogue
+                        current_screen = 'Ittisak'
+                        D_Ittisak = 0 # begins dialogue from the very beginning
+                    # If all other cases arent true, the user is currently in a dialogue event with Ittisak. - F.N    
             elif current_screen == 'Ittisak':
-                if event.type == MOUSEBUTTONUP and event.button == 1:
-                    current_screen = 'Classroom110Ittisak'
-                    map = 7
-                    
+                if IttisakQuiz == False:
+                    if D_Ittisak == 0:
+                        if IttisakChoiceL.collidepoint((MouseX, MouseY)):
+                            D_Ittisak = 1 # "come back when you're not busy then!"
+                        elif IttisakChoiceR.collidepoint((MouseX, MouseY)):
+                            D_Ittisak = 2 # "perfect! help me out"
+                    elif DialogueButtonsAlt[0].collidepoint((MouseX, MouseY)):
+                        if D_Ittisak == 1: # You tell Ittisak you're busy so it exits back to before dialogue
+                            current_screen = 'Classroom110Ittisak'
+                        elif D_Ittisak == 2: 
+                            IttisakQuiz = True
+                            IttisakQuestion = 0
+                        elif D_Ittisak == 3:
+                            IttisakQuiz = False # User chose the wrong answer and now has to restart
+                            current_screen = 'Classroom110Ittisak'
+                        elif D_Ittisak == 4:
+                            # User finished the quiz and Ittisak will move the people blocking the acid
+                            Blocked = False
+                            current_screen = 'Classroom110' # Room without Ittisak, he is outside now.
+                            map = 7
+                else:
+                    choice = None # Right off the bat, there is no current choice - F.N
+                    if IttisakChoiceL.collidepoint((MouseX, MouseY)):
+                        choice = 0 # Left choice is 0
+                    elif IttisakChoiceR.collidepoint((MouseX, MouseY)):
+                        choice = 1 # Right choice is 1
+                    if choice != None:
+                        if choice == MinigameCorrect[IttisakQuestion]: # Checks if the choice is the right selection (determined by list above)
+                            IttisakQuestion += 1 # User moves onto the next question - F.N
+                            if IttisakQuestion == 3:
+                                IttisakQuiz = False
+                                D_Ittisak = 4
+                        else:
+                            IttisakQuiz = False
+                            D_Ittisak = 3
+
+                                
             elif current_screen == 'Classroom112Shocked' or current_screen == 'Classroom112Confused' or current_screen == 'Classroom112Happy':
                 if AcidTalking == False: # No dialogue is on screen, so the player is just looking around - GP
                     if Green_down.collidepoint((MouseX, MouseY)): # Back arrow
@@ -761,6 +813,11 @@ while True: #Activates the game loop. -HG
 
     elif current_screen == 'Ittisak':
         windowSurface.blit(BackgroundList[current_screen], (0,0))
+        if IttisakQuiz:
+            windowSurface.blit(IMinigameDAlt[IttisakQuestion], DialogueButtonsAlt[0])
+        else:
+            windowSurface.blit(IttisakDialogueAlt[D_Ittisak], DialogueButtonsAlt[0])
+
 
     elif current_screen == 'Classroom112Shocked' or current_screen == 'Classroom112Confused' or current_screen == 'Classroom112Happy':
         windowSurface.blit(BackgroundList[current_screen], (0,0)) # Draws whichever of the three backgrounds current_screen is -G.P.

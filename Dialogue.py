@@ -154,11 +154,9 @@ for image in MathBlockDialogue:
 
 # actual dialogue boxes for ittisaks first interaction - F.N
 ittisakdia1 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue1.png')
-ittisakdiaA1 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue1.1.png')
-ittisakdiaA2 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue1.2.png')
 ittisakdia2 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue2.png')
 ittisakdia3 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogue3.png')
-ittisakdia4 = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogueDone.png')
+ittisakwrong = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogueWrong.png')
 ittisakdone = pygame.image.load('Images/Dialogue/Ittisak/IttisakDialogueDone.png')
 
 # the minigame/ questions needed to solve for ittisaks help - F.N
@@ -168,19 +166,19 @@ ittisakq3 = pygame.image.load('Images/Dialogue/Ittisak/IttisakMinigame3.png')
 
 
 # for each image, resize them to match the screen when dialogue appears - F.N
-IttisakDialogue = [ittisakdia1, ittisakdiaA1, ittisakdiaA2, ittisakdia2, ittisakdia3, ittisakdia4, ittisakdone]
-ScaledIttisakD = []
+IttisakDialogue = [ittisakdia1, ittisakdia2, ittisakdia3, ittisakwrong, ittisakdone]
+IttisakDialogueAlt = []
 
 # create a list with each dialogue option inside -F.N
 # in this list, create a for loop to scale each object inside the list. - F.N
 for image in IttisakDialogue:
     scaled = pygame.transform.scale(image, (600, 300))
-    ScaledIttisakD.append(scaled)
+    IttisakDialogueAlt.append(scaled)
 
 # scale the dialogue for the minigame dialogue as well! - F.N
 IMinigameD = [ittisakq1, ittisakq2, ittisakq3]
-ScaledIMinigame = []
+IMinigameDAlt = []
 
 for image in IMinigameD:
     scaled = pygame.transform.scale(image, (600, 300))
-    ScaledIMinigame.append(scaled)
+    IMinigameDAlt.append(scaled)
