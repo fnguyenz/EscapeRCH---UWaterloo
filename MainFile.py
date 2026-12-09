@@ -111,6 +111,28 @@ play_textRect = play_text.get_rect(center=(WINDOWWIDTH/2,WINDOWHEIGHT/2))
 Instruction_text = basicFont.render('How to Play', True, WHITE, BLACK)
 Instruction_rect = Instruction_text.get_rect(center = (WINDOWWIDTH/2, (WINDOWHEIGHT/(5/3))))
 
+# Music handling - F.N
+# load all the audio and make variables for them. - F.N
+mainaudio = pygame.mixer.music.load("audio/mainaudio.mp3")
+wronganswer = pygame.mixer.Sound("audio/Robloxhorror.mp3")
+vendingaudio = pygame.mixer.Sound("audio/moneydispense.wav")
+bgnoise = pygame.mixer.Sound("audio/talkingbg.wav")
+cheer = pygame.mixer.Sound("audio/cheering.wav")
+
+# set up audios
+pygame.mixer.music.set_volume(0.5)
+vendingaudio.set_volume(1.0)
+bgnoise.set_volume(0.8)
+MusicStart = False
+wrong = None
+
+# function for the roblox horror audio to play whenever you get an answer wrong with kamkar
+def horroraudio():
+    global wrong
+    wrong = wronganswer.play(maxtime=10000) # time is in milliseconds, so 5 seconds play in total
+    pygame.mixer.music.pause()
+
+
 #Several Variables which dictate the screen and the flow of the game. -HG
 current_screen = 'Start_Screen'
 map = None
@@ -201,6 +223,8 @@ while True: #Activates the game loop. -HG
                         current_screen = 'CentreRoomPendar'
                     else:
                         current_screen = 'CentreRoom'
+                        if current_screen == 'CentreRoom':
+                            bgnoise.play()
                     map = 4
 
                 elif Green_left.collidepoint((MouseX, MouseY)):
@@ -291,6 +315,7 @@ while True: #Activates the game loop. -HG
                     D_Vending = 0 
                     Monster = True
                     Money = False
+                    vendingaudio.play()
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Money == True and D_Vending == 0 and Monster == False:
                     D_Vending = "No_D" 
                 elif UseVendingMachineButton.collidepoint((MouseX, MouseY)) and Monster == True and D_Vending == 'No_D':
@@ -631,7 +656,8 @@ while True: #Activates the game loop. -HG
                         if KamkarDialogueA.collidepoint((MouseX, MouseY)): #Player selects option A -H.W.
                             KamkarIndex = "KamkarWrong" #Changes background to wrong answer -H.W.
                             KamkarBGIndex = Correct # Changes background to the shadowed Kamkar at thr right position
-                            KamkarDia = 1 #
+                            KamkarDia = 1 
+                            horroraudio()
                         elif KamkarDialogueB.collidepoint((MouseX, MouseY)): #Player selects option B -H.W.
                             KamkarIndex = "KamkarRight" 
                             KamkarBGIndex = Correct 
@@ -641,6 +667,7 @@ while True: #Activates the game loop. -HG
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 1 
+                            horroraudio()
 
                     elif KamkarDia == 1: #Player at second question -H.W.
                         if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
@@ -652,10 +679,12 @@ while True: #Activates the game loop. -HG
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 2 
+                            horroraudio()
                         elif KamkarDialogueC.collidepoint((MouseX, MouseY)): #Player selects option C -H.W.
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 2 
+                            horroraudio()
 
                     elif KamkarDia == 2: #Player at third question -H.W.
                         if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
@@ -666,20 +695,24 @@ while True: #Activates the game loop. -HG
                         elif KamkarDialogueB.collidepoint((MouseX, MouseY)): 
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
-                            KamkarDia = 3 
+                            KamkarDia = 3
+                            horroraudio()
                         elif KamkarDialogueC.collidepoint((MouseX, MouseY)): 
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 3 
+                            horroraudio()
                     elif KamkarDia == 3: 
                         if KamkarDialogueA.collidepoint((MouseX, MouseY)): 
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 0 
+                            horroraudio()
                         elif KamkarDialogueB.collidepoint((MouseX, MouseY)): 
                             KamkarIndex = "KamkarWrong" 
                             KamkarBGIndex = Correct 
                             KamkarDia = 0 
+                            horroraudio()
                         elif KamkarDialogueC.collidepoint((MouseX, MouseY)): 
                             KamkarIndex = "KamkarRight" 
                             KamkarBGIndex = Correct 
@@ -700,6 +733,21 @@ while True: #Activates the game loop. -HG
                 if Green_rightcentre.collidepoint((MouseX, MouseY)):
                     current_screen = 'Hallway112'
                     map = 11
+
+    # audio purposes, unpause the main game audio once the horror music ends.
+    if wrong != None and wrong.get_busy() == False:
+        pygame.mixer.music.unpause()
+        wrong = None
+
+    # separate if check to turn off music when user is on the home screen - F.N
+    if current_screen == 'Outside103105' and MusicStart == False:
+        pygame.mixer.music.play(-1)
+        MusicStart = True
+    if current_screen == 'Ending' and MusicStart == True:
+        pygame.mixer.music.stop()
+        MusicStart = False
+     # cheering sound effect plays once you reach the end
+        cheer.play()
 
     #This checks what the current screen variable is set too.
     #Depending on what the current screen is, it will blit the corresponding background and buttons onto the window surface. - HG
